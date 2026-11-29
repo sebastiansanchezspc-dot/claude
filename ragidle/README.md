@@ -26,7 +26,45 @@ un RPG idle de navegador estilo Ragnarok Online Pre-Renewal: caza automática, 4
    compatible con `PACKETVER=20141022`. Sin estos archivos el portal abre, pero la aventura
    no carga mapas ni sprites.
 
-## Instalación (una sola vez)
+## Opción 100 % gratis: RoChileMob en Oracle Cloud + DuckDNS
+
+**Servidor gratis: Oracle Cloud "Always Free"**
+1. Crea una cuenta en `cloud.oracle.com` (Sign up). Piden tarjeta solo para verificar
+   identidad; no cobran mientras uses recursos *Always Free*. Elige como región de inicio
+   **Chile Central (Santiago)** o **Brazil East (São Paulo)**. La región no se puede cambiar
+   después.
+2. Ve a *Compute → Instances → Create instance*:
+   - Image: **Canonical Ubuntu 24.04**.
+   - Shape: **Ampere → VM.Standard.A1.Flex**, con **4 OCPU y 24 GB de RAM**. Todo eso entra
+     en lo gratis.
+   - Descarga la llave SSH que te ofrece ("Save private key").
+   - Disco de arranque: 100 GB (el límite gratis es 200 GB).
+3. Abre los puertos: entra a la instancia → *Subnet* → *Security List* → *Add Ingress Rules*.
+   Agrega `0.0.0.0/0`, TCP, puerto **80**, y otra regla igual con el **443**.
+   `instalar.sh` abre esos mismos puertos dentro del servidor.
+4. Anota la **IP pública** de la instancia.
+
+> Si sale "Out of capacity" al crear la instancia ARM, prueba otro *Availability Domain* o
+> reinténtalo más tarde. Oracle puede recuperar las instancias gratis que pasan semanas casi
+> sin uso; un juego con jugadores no tiene ese problema.
+
+**Dominio gratis: DuckDNS → `rochilemob.duckdns.org`**
+1. Entra a `duckdns.org` e inicia sesión con Google o GitHub.
+2. En *sub domain* escribe `rochilemob` y presiona *add domain*.
+3. En el campo *current ip* pon la IP pública de Oracle y presiona *update ip*.
+
+**Instalar:**
+```bash
+scp -i llave-oracle.key -r ragidle ubuntu@IP_PUBLICA:~/
+ssh -i llave-oracle.key ubuntu@IP_PUBLICA
+cd ~/ragidle && sudo bash instalar.sh rochilemob.duckdns.org
+```
+
+Cuando termine, el juego queda en `https://rochilemob.duckdns.org`. Si más adelante quieres
+un dominio propio (por ejemplo `rochilemob.com`, unos US$10 al año), apúntalo a la misma IP y
+vuelve a correr `instalar.sh` con el dominio nuevo.
+
+## Instalación en cualquier otro VPS
 
 En tu computador, sube este kit al VPS:
 

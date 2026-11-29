@@ -18,7 +18,8 @@ KIT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 echo "==> 1/6 Paquetes base, Docker y Caddy"
 apt-get update -y
-apt-get install -y ca-certificates curl git openssl ufw debian-keyring debian-archive-keyring apt-transport-https gnupg
+PAQ_FW="ufw"; [[ -f /etc/iptables/rules.v4 ]] && PAQ_FW=""
+apt-get install -y ca-certificates curl git openssl $PAQ_FW debian-keyring debian-archive-keyring apt-transport-https gnupg
 if ! command -v docker >/dev/null; then
   curl -fsSL https://get.docker.com | sh
 fi
@@ -29,8 +30,17 @@ if ! command -v caddy >/dev/null; then
 fi
 
 echo "==> 2/6 Firewall (solo SSH, HTTP y HTTPS)"
-ufw allow OpenSSH >/dev/null; ufw allow 80/tcp >/dev/null; ufw allow 443/tcp >/dev/null
-ufw --force enable >/dev/null
+if [[ -f /etc/iptables/rules.v4 ]]; then
+  # Imágenes de Oracle Cloud: traen iptables propio (no usar ufw). Abrimos 80 y 443.
+  for p in 80 443; do
+    iptables -C INPUT -p tcp --dport "$p" -m state --state NEW -j ACCEPT 2>/dev/null \
+      || iptables -I INPUT 5 -p tcp --dport "$p" -m state --state NEW -j ACCEPT
+  done
+  netfilter-persistent save >/dev/null 2>&1 || iptables-save > /etc/iptables/rules.v4
+else
+  ufw allow OpenSSH >/dev/null; ufw allow 80/tcp >/dev/null; ufw allow 443/tcp >/dev/null
+  ufw --force enable >/dev/null
+fi
 
 echo "==> 3/6 Código del juego en $DIR"
 if [[ ! -d "$DIR/.git" ]]; then
