@@ -1,0 +1,23 @@
+# Proxy HTTPS para RagIDLE. instalar.sh reemplaza __DOMINIO__ por tu dominio.
+# Caddy saca el certificado SSL de Let's Encrypt automáticamente.
+__DOMINIO__ {
+	encode gzip
+
+	# Cliente clásico roBrowser -> /applications/pwa/ del contenedor web-client
+	handle_path /ro/* {
+		rewrite * /applications/pwa{uri}
+		reverse_proxy 127.0.0.1:3338
+	}
+
+	# WebSocket hacia Hercules (se quita el prefijo /ws/)
+	handle_path /ws/* {
+		reverse_proxy 127.0.0.1:5999
+	}
+
+	# Juego idle, API y recursos (/assets/ también lo sirve idle-game)
+	handle {
+		reverse_proxy 127.0.0.1:3339 {
+			header_up X-Real-IP {remote_host}
+		}
+	}
+}
