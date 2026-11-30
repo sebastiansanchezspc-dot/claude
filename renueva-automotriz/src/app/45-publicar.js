@@ -475,7 +475,7 @@ function pubTextoPost(it) {
 
 /* ---------------- dibujar ---------------- */
 async function pubRender(canvas, it, o) {
-  const [W, H] = PUB_FMT[o.fmt], c = canvas.getContext('2d'); canvas.width = W; canvas.height = H;
+  const [W, H] = PUB_FMT[o.fmt], esc = o.esc || 1, c = canvas.getContext('2d'); canvas.width = Math.round(W * esc); canvas.height = Math.round(H * esc); if (esc !== 1) c.scale(esc, esc);   // esc < 1: versión chica (miniaturas), mucho más barata de dibujar
   const orden = it.fotos.length ? [o.foto, ...it.fotos.map((_, i) => i).filter(i => i !== o.foto)] : [];
   const [fotos, logo] = await Promise.all([Promise.all(orden.slice(0, 3).map(i => pubImg(fotoSrc(it.fotos[i])))), pubImg(PREFS.logo ? fotoSrc(PREFS.logo) : '')]);
   const base = pubDatos(it);
@@ -495,7 +495,9 @@ function openPublicar(id) {
   pub = { id, fmt: 'post', tpl: tpls.some(t => t[0] === tplPref) ? tplPref : tpls[0][0], foto: 0, precio: !!it.precio, tag: PUB_TAGS[it.w][0], color: pr.color || (PREFS.accent[it.w] || w.accent),
     vend: pr.vend || (yo && yo.nombre) || ME.nombre || '', fono: pr.fono || (yo && yo.fono) || '', marca: pr.marca !== false };
   const el = pushScreen('Publicación', pubHtml(it), { cta: `<button class="btn ghost" data-act="pubBajar">${icon('download')}Descargar</button><button class="btn primary" data-act="pubEnviar">${icon('share')}Enviar</button>` });
-  el.dataset.pub = id; pubDibujar(); pubMiniaturas();
+  el.dataset.pub = id; $('#pub-l') && $('#pub-l').classList.add('on');
+  // el dibujo del canvas bloquea el hilo: se espera a que termine de deslizar la pantalla (y las miniaturas, un poco después)
+  setTimeout(() => { if (pub && pub.id === id) { pubDibujar(); setTimeout(pubMiniaturas, 350); } }, 520);
 }
 function pubHtml(it) {
   const fotos = it.fotos.map((f, i) => `<button class="pubfoto ${i === pub.foto ? 'on' : ''}" data-act="pubFoto" data-i="${i}" aria-label="Usar foto ${i + 1}"><img src="${fotoSrc(f)}" alt=""></button>`).join('');
@@ -525,7 +527,8 @@ function pubDibujar() {
 async function pubMiniaturas() {
   const it = getItem(pub.id); await pubFonts();
   for (const [k] of pubTpls(it.w)) {
-    const off = document.createElement('canvas'); await pubRender(off, it, { ...pub, tpl: k, fmt: 'post' });
+    await new Promise(r => setTimeout(r, 40));   // respira entre miniaturas para no trabar el toque ni las animaciones
+    const off = document.createElement('canvas'); await pubRender(off, it, { ...pub, tpl: k, fmt: 'post', esc: .3 });
     const m = $(`canvas[data-mini="${k}"]`); if (m) m.getContext('2d').drawImage(off, 0, 0, m.width, m.height);
   }
 }

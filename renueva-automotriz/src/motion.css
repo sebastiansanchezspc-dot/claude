@@ -38,7 +38,9 @@
 @keyframes t-badge{from{opacity:0;transform:translate(6px,-6px) scale(0);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
 
 /* ---------- lo que aparece al entrar a una pantalla: sube y se enfoca ---------- */
-@keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(2.5px)}to{opacity:1;transform:none;filter:none}}
+/* sin desenfoque aquí: hay decenas de elementos a la vez y en Safari animar filter en tantas capas hace saltar los cuadros */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes risef{from{opacity:0;transform:translateY(12px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
 
 /* ---------- "Más detalles": se abre con altura animada ---------- */
 details.mas::details-content{block-size:0;overflow:clip;transition:block-size 380ms var(--t-ease),content-visibility 380ms var(--t-ease) allow-discrete;}
@@ -46,7 +48,7 @@ details.mas[open]::details-content{block-size:auto;}
 
 /* ---------- pantallas: la de abajo se aleja y se oscurece mientras entra la nueva (se siente profundidad) ---------- */
 .push{will-change:transform;}
-.push.under{transform:translateX(-22%) scale(.97);filter:brightness(.72);transition:transform .5s var(--t-ease),filter .5s var(--t-ease),box-shadow .5s;}
+.push.under{transform:translateX(-22%) scale(.97);opacity:.72;transition:transform .5s var(--t-ease),opacity .5s var(--t-ease),box-shadow .5s;}
 
 /* ---------- hojas: su contenido entra escalonado, como las líneas de un texto ---------- */
 .sbackdrop.open .sbody>*{animation:rise 520ms var(--t-ease) both;}
@@ -55,10 +57,14 @@ details.mas[open]::details-content{block-size:auto;}
 .sbackdrop.open .sbody>*:nth-child(5){animation-delay:250ms}.sbackdrop.open .sbody>*:nth-child(n+6){animation-delay:290ms}
 
 /* ---------- títulos grandes: la etiqueta y el título suben uno tras otro ---------- */
-.screen.active .hd-large .kicker{animation:rise 520ms var(--t-ease) both;}
-.screen.active .hd-large h1{animation:rise 600ms var(--t-ease) 70ms both;}
+.screen.active .hd-large .kicker{animation:risef 520ms var(--t-ease) both;}
+.screen.active .hd-large h1{animation:risef 600ms var(--t-ease) 70ms both;}
 
 @media (prefers-reduced-motion:reduce){
   .sbackdrop.open .sbody>*,.screen.active .hd-large .kicker,.screen.active .hd-large h1,.push.under,.toast,.toast.is-open,.toast .ti,.toast .ti svg.tick path,.toggle.init::after,.t-shake,.ibtn .badge,details.mas::details-content{animation:none !important;transition:none !important;}
   .toast.is-open{filter:none;transform:none;opacity:1;} .toast .ti svg.tick path{stroke-dashoffset:0;}
 }
+
+/* ---------- fluidez: lo que está lejos de la pantalla no se dibuja hasta que se acerca ---------- */
+.screen .card.tight{content-visibility:auto;contain-intrinsic-size:auto 420px;}
+.screen{overscroll-behavior-y:contain;}
