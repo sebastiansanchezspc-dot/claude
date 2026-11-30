@@ -1,0 +1,64 @@
+/* Capa de movimiento. Basada en las recetas gratuitas de transitions.dev (toast, toggle, error shake,
+   success check, notification badge, texts reveal, accordion). Mismo reloj y mismas curvas en toda la app. */
+:root{
+  --t-ease:cubic-bezier(.22,1,.36,1);            /* salida suave, la misma de todas las recetas */
+  --t-pop:cubic-bezier(.34,1.56,.64,1);          /* resorte corto para lo que "salta" */
+  --t-open:350ms; --t-close:220ms;
+  interpolate-size:allow-keywords;
+}
+
+/* ---------- aviso (toast): sube con desenfoque, escala y sale más rápido de lo que entra ---------- */
+.toast{animation:none;opacity:0;transform:translateY(-16px) scale(.97);filter:blur(2px);will-change:transform,opacity,filter;
+  transition:opacity var(--t-close) var(--t-ease),transform var(--t-close) var(--t-ease),filter var(--t-close) var(--t-ease);}
+.toast.is-open{opacity:1;transform:none;filter:none;
+  transition:opacity var(--t-open) var(--t-ease),transform var(--t-open) var(--t-ease),filter var(--t-open) var(--t-ease);}
+.toast .ti svg.tick path{stroke-dasharray:24;stroke-dashoffset:24;}
+.toast.is-open .ti svg.tick path{animation:t-draw 380ms var(--t-ease) 120ms forwards;}
+.toast.is-open .ti{animation:t-icon 520ms var(--t-ease) both;}
+@keyframes t-draw{to{stroke-dashoffset:0}}
+@keyframes t-icon{from{transform:rotate(-24deg) scale(.7);filter:blur(2px)}to{transform:none;filter:none}}
+
+/* ---------- interruptor: la perilla se pasa, vuelve y se asienta ---------- */
+.toggle.init::after{transition:none;}
+.toggle.init.on::after{animation:t-tg-on 440ms var(--t-ease) both;}
+.toggle.init:not(.on)::after{animation:t-tg-off 440ms var(--t-ease) both;}
+@keyframes t-tg-on{0%{transform:translateX(0)}55%{transform:translateX(21px)}80%{transform:translateX(16.5px)}100%{transform:translateX(18px)}}
+@keyframes t-tg-off{0%{transform:translateX(18px)}55%{transform:translateX(-3px)}80%{transform:translateX(1.5px)}100%{transform:translateX(0)}}
+
+/* ---------- campo con error: sacudida corta y borde que se apaga solo ---------- */
+.t-err{box-shadow:0 0 0 1.5px var(--bad) !important;transition:box-shadow 280ms ease-out;border-radius:inherit;}
+.t-shake{animation:t-shake 300ms linear;}
+@keyframes t-shake{0%{transform:translateX(0);animation-timing-function:cubic-bezier(.3,0,.2,1)}
+  28%{transform:translateX(-7px);animation-timing-function:cubic-bezier(.4,0,.2,1)}
+  57%{transform:translateX(6px);animation-timing-function:cubic-bezier(.4,0,.2,1)}
+  79%{transform:translateX(-3px);animation-timing-function:ease-out}100%{transform:translateX(0)}}
+
+/* ---------- campana: el número entra en diagonal y salta ---------- */
+.ibtn .badge{animation:t-badge 480ms var(--t-pop) 160ms both;transform-origin:center;}
+@keyframes t-badge{from{opacity:0;transform:translate(6px,-6px) scale(0);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
+
+/* ---------- lo que aparece al entrar a una pantalla: sube y se enfoca ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(2.5px)}to{opacity:1;transform:none;filter:none}}
+
+/* ---------- "Más detalles": se abre con altura animada ---------- */
+details.mas::details-content{block-size:0;overflow:clip;transition:block-size 380ms var(--t-ease),content-visibility 380ms var(--t-ease) allow-discrete;}
+details.mas[open]::details-content{block-size:auto;}
+
+/* ---------- pantallas: la de abajo se aleja y se oscurece mientras entra la nueva (se siente profundidad) ---------- */
+.push{will-change:transform;}
+.push.under{transform:translateX(-22%) scale(.97);filter:brightness(.72);transition:transform .5s var(--t-ease),filter .5s var(--t-ease),box-shadow .5s;}
+
+/* ---------- hojas: su contenido entra escalonado, como las líneas de un texto ---------- */
+.sbackdrop.open .sbody>*{animation:rise 520ms var(--t-ease) both;}
+.sbackdrop.open .sbody>*:nth-child(1){animation-delay:60ms}.sbackdrop.open .sbody>*:nth-child(2){animation-delay:110ms}
+.sbackdrop.open .sbody>*:nth-child(3){animation-delay:160ms}.sbackdrop.open .sbody>*:nth-child(4){animation-delay:210ms}
+.sbackdrop.open .sbody>*:nth-child(5){animation-delay:250ms}.sbackdrop.open .sbody>*:nth-child(n+6){animation-delay:290ms}
+
+/* ---------- títulos grandes: la etiqueta y el título suben uno tras otro ---------- */
+.screen.active .hd-large .kicker{animation:rise 520ms var(--t-ease) both;}
+.screen.active .hd-large h1{animation:rise 600ms var(--t-ease) 70ms both;}
+
+@media (prefers-reduced-motion:reduce){
+  .sbackdrop.open .sbody>*,.screen.active .hd-large .kicker,.screen.active .hd-large h1,.push.under,.toast,.toast.is-open,.toast .ti,.toast .ti svg.tick path,.toggle.init::after,.t-shake,.ibtn .badge,details.mas::details-content{animation:none !important;transition:none !important;}
+  .toast.is-open{filter:none;transform:none;opacity:1;} .toast .ti svg.tick path{stroke-dashoffset:0;}
+}

@@ -1,5 +1,6 @@
 import './styles.css'
 import './glass.css'
+import './motion.css'
 import './cloud.js'
 import 'virtual:renueva-app'
 
