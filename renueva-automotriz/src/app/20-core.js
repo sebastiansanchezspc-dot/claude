@@ -229,9 +229,22 @@ function animateIn(root = document) {
 
 /* ---------------- toasts / sheets / push ---------------- */
 function toast(msg, ic = 'check') {
-  const el = document.createElement('div'); el.className = 'toast';
-  el.innerHTML = `<span class="ti">${icon(ic, 13)}</span><span>${clean(msg)}</span>`;
-  $('#toast-wrap').appendChild(el); setTimeout(() => el.remove(), 2900);
+  const el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status');
+  const tick = '<svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2L18.5 7.8"/></svg>';
+  el.innerHTML = `<span class="ti">${ic === 'check' ? tick : icon(ic, 13)}</span><span>${clean(msg)}</span>`;
+  $('#toast-wrap').appendChild(el); rAF2(() => el.classList.add('is-open'));
+  setTimeout(() => { el.classList.remove('is-open'); setTimeout(() => el.remove(), 360); }, 2600);
+  if (ic === 'warn') invalido();
+}
+// un aviso de "falta algo": el primer campo vacío de lo que está abierto se sacude y marca su borde
+function invalido() {
+  const raiz = $('#sb') || (typeof topPush === 'function' && topPush()) || document;
+  const campo = [...raiz.querySelectorAll('input:not([type=file]):not([type=hidden]):not([type=checkbox]):not([type=range]),textarea,select')].find(i => !i.value && i.offsetParent !== null);
+  const meta = campo || (document.activeElement && document.activeElement.closest && document.activeElement.closest('button.btn'));
+  if (!meta) return;
+  meta.classList.remove('t-shake'); void meta.offsetWidth; meta.classList.add('t-shake', 't-err');
+  setTimeout(() => meta.classList.remove('t-shake'), 340); setTimeout(() => meta.classList.remove('t-err'), 3000);
+  if (campo && campo.tagName !== 'SELECT') try { campo.focus({ preventScroll: true }); } catch (e) { }
 }
 function closeSheet() {
   const sb = $('#sb'); if (!sb) return; sb.classList.remove('open'); sb.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); sb.removeAttribute('id'); setTimeout(() => sb.remove(), 560);
@@ -316,6 +329,8 @@ function runAct(name, el, e) {
     }
   } finally { saved(); }
 }
+// el interruptor solo anima su perilla después del primer toque (si no, todos rebotarían al abrir la pantalla)
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('.toggle'); if (t) t.classList.add('init'); }, true);
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el) return;
   if (e.target.closest('input[type=file]')) return;
