@@ -68,3 +68,6 @@ details.mas[open]::details-content{block-size:auto;}
 /* ---------- fluidez: lo que está lejos de la pantalla no se dibuja hasta que se acerca ---------- */
 .screen .card.tight{content-visibility:auto;contain-intrinsic-size:auto 420px;}
 .screen{overscroll-behavior-y:contain;}
+
+/* ---------- cifras con el mismo ancho: los números que cambian (montos, días, contadores) no empujan lo de al lado ---------- */
+.odo,.num,.stat3 .v,.precio,.count,.days,.pill,.badge,.mono,[data-money],.kpi,.v{font-variant-numeric:tabular-nums;}

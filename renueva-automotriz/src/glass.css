@@ -18,7 +18,7 @@
   --blur:blur(26px) saturate(1.8);
   --r-xl:28px; --r-lg:22px; --r-md:16px; --r-sm:12px;
   --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Instrument Sans","Segoe UI",system-ui,sans-serif;
-  --body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Instrument Sans","Segoe UI",system-ui,sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Instrument Sans","Instrument Sans Fallback","Segoe UI",system-ui,sans-serif;
 }
 /* temas de fondo (se elige en Ajustes y queda en este equipo) */
 html[data-tema="medianoche"]{--bg:#060A14; --amb:#4C7DFF; --op1:#111827; --op2:#182033;}

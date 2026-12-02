@@ -17,9 +17,9 @@
     --hot:#FF9A45;
     --r-xl:26px; --r-lg:20px; --r-md:14px; --r-sm:10px;
     --spring:cubic-bezier(.16,1,.3,1); --ease:cubic-bezier(.4,0,.2,1);
-    --display:"Bricolage Grotesque","Instrument Sans",-apple-system,system-ui,sans-serif;
-    --body:"Instrument Sans",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
-    --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --display:"Bricolage Grotesque","Instrument Sans","Instrument Sans Fallback",-apple-system,system-ui,sans-serif;
+    --body:"Instrument Sans","Instrument Sans Fallback",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    --mono:"DM Mono","DM Mono Fallback",ui-monospace,SFMono-Regular,Menlo,monospace;
     color-scheme:dark;
   }
   .shell[data-world="prop"]{--accent:#B7A6FF;--accent-ink:#150F33;--accent-soft:rgba(183,166,255,.13);--accent-glow:rgba(183,166,255,.32);}
