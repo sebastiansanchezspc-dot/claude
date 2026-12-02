@@ -254,9 +254,11 @@ function openSheet(title, html, onReady) {
   const layer = $('#sheet-layer');
   layer.insertAdjacentHTML('beforeend', `<div class="sbackdrop" id="sb" data-act="sbBg"><div class="sheet" id="sh"><div class="grab" id="grab"><i></i></div><div class="shead"><h2>${title}</h2><button class="ibtn" data-act="closeSheet" aria-label="Cerrar">${icon('close')}</button></div><div class="sbody">${html}</div></div></div>`);
   const sb = $('#sb'), sh = $('#sh'), grab = $('#grab'); let y0 = 0, dy = 0, drag = false, t0 = 0;
+  // la hoja sigue al dedo 1:1; hacia arriba resiste como goma; el fondo y la pantalla de atrás acompañan el gesto
+  const app = $('#app'), prog = () => app && app.style.setProperty('--p', String(Math.max(0, 1 - Math.max(0, dy) / Math.max(1, sh.offsetHeight))));
   grab.addEventListener('pointerdown', e => { drag = true; y0 = e.clientY; t0 = performance.now(); sb.classList.add('drag'); grab.setPointerCapture(e.pointerId); });
-  grab.addEventListener('pointermove', e => { if (!drag) return; dy = Math.max(0, e.clientY - y0); sh.style.transform = `translateY(${dy}px)`; });
-  const end = () => { if (!drag) return; drag = false; sb.classList.remove('drag'); const v = dy / (performance.now() - t0); sh.style.transform = ''; if (dy > 120 || v > 0.6) closeSheet(); dy = 0; };
+  grab.addEventListener('pointermove', e => { if (!drag) return; const d = e.clientY - y0; dy = d >= 0 ? d : -elastico(-d, sh.offsetHeight); sh.style.transform = `translateY(${dy}px)`; prog(); });
+  const end = () => { if (!drag) return; drag = false; sb.classList.remove('drag'); const v = dy / (performance.now() - t0); sh.style.transform = ''; app && app.style.removeProperty('--p'); if (dy > 120 || v > 0.6) closeSheet(); dy = 0; };
   grab.addEventListener('pointerup', end); grab.addEventListener('pointercancel', end);
   rAF2(() => { sb.classList.add('open'); onReady && onReady(sh); animateIn(sh); });
 }
@@ -288,9 +290,11 @@ function pushScreen(title, html, { cta = '', right = '', onReady } = {}) {
   // gesto: deslizar desde el borde izquierdo para volver (franja propia para que el navegador no lo tome como scroll)
   el.insertAdjacentHTML('beforeend', '<div class="edge" aria-hidden="true"></div>');
   const edge = el.lastElementChild; let x0 = null, dx = 0, t0 = 0;
-  edge.addEventListener('pointerdown', e => { if (el !== pushes[pushes.length - 1]) return; x0 = e.clientX; t0 = performance.now(); dx = 0; edge.setPointerCapture(e.pointerId); el.style.transition = 'none'; });
-  edge.addEventListener('pointermove', e => { if (x0 === null) return; dx = Math.max(0, e.clientX - x0); el.style.transform = `translateX(${dx}px)`; });
-  const up = () => { if (x0 === null) return; const v = dx / Math.max(1, performance.now() - t0); x0 = null; el.style.transition = ''; el.style.transform = ''; if (dx > el.offsetWidth * 0.3 || (dx > 40 && v > 0.5)) popScreen(); dx = 0; };
+  // al volver con el dedo, la pantalla de abajo se acerca a la par (como en iOS)
+  const abajo = () => pushes[pushes.length - 2] || null;
+  edge.addEventListener('pointerdown', e => { if (el !== pushes[pushes.length - 1]) return; x0 = e.clientX; t0 = performance.now(); dx = 0; edge.setPointerCapture(e.pointerId); el.style.transition = 'none'; const u = abajo(); if (u) u.style.transition = 'none'; });
+  edge.addEventListener('pointermove', e => { if (x0 === null) return; dx = Math.max(0, e.clientX - x0); el.style.transform = `translateX(${dx}px)`; const u = abajo(); if (u) { const k = Math.min(1, dx / el.offsetWidth); u.style.transform = `translateX(${-22 * (1 - k)}%) scale(${.97 + .03 * k})`; u.style.opacity = String(.72 + .28 * k); } });
+  const up = () => { if (x0 === null) return; const v = dx / Math.max(1, performance.now() - t0); x0 = null; el.style.transition = ''; el.style.transform = ''; const u = abajo(); if (u) { u.style.transition = ''; u.style.transform = ''; u.style.opacity = ''; } if (dx > el.offsetWidth * 0.3 || (dx > 40 && v > 0.5)) popScreen(); dx = 0; };
   edge.addEventListener('pointerup', up); edge.addEventListener('pointercancel', up);
   rAF2(() => { el.classList.add('in'); animateIn(el); onReady && onReady(el); });
   return el;
