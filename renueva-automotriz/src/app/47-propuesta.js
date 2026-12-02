@@ -130,7 +130,7 @@ function prResumen(it) {
 function prHtml(it) {
   const hip = it.w === 'prop', arr = prArr(it);
   return `<div class="px" style="padding-top:6px;display:flex;flex-direction:column;gap:16px">
-    <div class="pubprev prdoc"><canvas id="pr-c" width="1080" height="1350" aria-label="Vista previa de la propuesta"></canvas></div>
+    <div class="pubprev prdoc"><canvas id="pr-c" width="1080" height="2150" aria-label="Vista previa de la propuesta"></canvas></div>
     <div><p class="kicker" style="margin-bottom:10px">Color</p><div class="pubcolors">${PUB_COLORS.map(c => `<button data-act="prColor" data-c="${c}" class="${c === prop.color ? 'on' : ''}" style="--c:${c}" aria-label="Color ${c}"></button>`).join('')}</div></div>
     <div class="card" style="display:flex;flex-direction:column;gap:12px"><span class="kicker">Cliente y precio</span>
       <label class="field"><span>Nombre del cliente</span><input id="pr-cl" maxlength="40" placeholder="Nombre y apellido" data-change="prDatos" value="${clean(prop.cliente)}"></label>
