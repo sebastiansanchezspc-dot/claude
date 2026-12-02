@@ -7,7 +7,7 @@ const kpi = (l, v, sub = '', col = '') => `<div class="card" style="padding:14px
 const drow = (l, v) => `<div class="drow"><span class="l">${l}</span><span class="v">${v}</span></div>`;
 
 ACT.item = d => openItem(d.id); ACT.venta = d => openVenta(d.id); ACT.vendor = d => openVendor(d.id); ACT.metodo = d => openMetodo(d.m);
-ACT.gastos = () => openGastos(); ACT.alerts = () => openAlerts(); ACT.ajustes = () => { openAjustes(); rAF2(() => moveSeg('seg-estilo')); }; ACT.leads = () => openLeads();
+ACT.gastos = () => openGastos(); ACT.alerts = () => openAlerts(); ACT.ajustes = () => openAjustes(); ACT.leads = () => openLeads();
 ACT.nuevoItem = () => openNuevoItem(); ACT.nuevaVenta = () => openNuevaVenta();
 
 /* ---------------- ficha de ítem ---------------- */
