@@ -66,6 +66,19 @@ const CL = {
       { n: 'Bendición', lv: 6, sp: 20, cd: 30, k: 'buff', dur: 20, fx: { atk: 1.3, aspd: 1.2 }, col: '#ffe08a', ic: 'wings', d: '+30% de daño y +20% de velocidad de ataque por 20 s.' },
     ],
   },
+  // Artes marciales: junta "Ki" con cada golpe y lo gasta en remates.
+  luchador: {
+    n: 'Luchador', wpn: 'nudillos', ranged: false, magic: false, dexMain: false, robe: false,
+    d: 'Artista marcial. Golpes en cadena que cargan Ki y remates que lo descargan de una vez.',
+    st: { FUE: 7, AGI: 7, INT: 2, VIT: 6, DES: 3 },
+    armor: ['cinta', 'tunica'],
+    ki: 5, // esferas de Ki máximas: cada ataque normal carga 1
+    sk: [
+      { n: 'Ráfaga de Puños', lv: 1, sp: 5, cd: 2.5, k: 'melee', m: 'atk', x: 0.9, hits: 3, ki: 1, col: '#ffcf7a', ic: 'fist', d: 'Tres golpes rápidos: 90% ATQ cada uno. Carga 1 Ki.' },
+      { n: 'Postura del Roble', lv: 3, sp: 10, cd: 18, k: 'buff', dur: 8, fx: { dmgIn: .7, atk: 1.1 }, col: '#c9a66b', ic: 'shield', d: '-30% de daño recibido y +10% de daño por 8 s.' },
+      { n: 'Palma de Ki', lv: 6, sp: 14, cd: 7, k: 'proj', m: 'atk', x: 1.6, kiCost: 'all', kiX: .6, col: '#ffe066', ic: 'sun', d: 'Lanza el Ki acumulado: 160% ATQ +60% por cada esfera gastada.' },
+    ],
+  },
 };
 
 // ---------- Ramas (nivel 10) ----------
@@ -148,6 +161,25 @@ const ADV = {
       { n: 'Juicio Estelar', lv: 10, sp: 30, cd: 11, k: 'aoeTgt', r: 150, m: 'matk', x: 4.0, holy: 1, delay: .7, col: '#c7d6ff', ic: 'star', d: '400% MATQ sagrado en gran área.' },
       { n: 'Visión del Destino', lv: 14, sp: 30, cd: 40, k: 'buff', dur: 15, fx: { crit: .25, cdr: .3, atk: 1.15 }, col: '#9fb8ff', ic: 'eye', d: '+25% crítico, +15% daño y recargas 30% más rápidas.' },
     ] },
+  // Luchador
+  campeon: { base: 'luchador', n: 'Campeón', col: '#ffb347', hpm: 1.1, atkm: 1.3, matkm: 1,
+    d: 'El puño definitivo: acumula Ki al máximo y lo libera en un solo golpe devastador.',
+    sk: [
+      { n: 'Combo del Tigre', lv: 10, sp: 16, cd: 4, k: 'melee', m: 'atk', x: 1.1, hits: 4, ki: 2, col: '#ffb347', ic: 'fist', d: 'Cuatro golpes: 110% ATQ cada uno. Carga 2 Ki.' },
+      { n: 'Puño del Vacío', lv: 14, sp: 40, spAll: 1, cd: 20, k: 'dashTo', m: 'atk', x: 3.0, kiCost: 'all', kiX: 1.6, spX: .05, col: '#fff1a0', ic: 'star', d: 'Gasta TODO tu maná y Ki: 300% ATQ +160% por Ki +5% por cada punto de maná. Un golpe para terminar peleas.' },
+    ] },
+  danzante: { base: 'luchador', n: 'Danzante del Viento', col: '#7fd3c8', hpm: 1.05, atkm: 1.15, matkm: 1,
+    d: 'Patadas veloces y esquivas: nunca está donde el enemigo apunta.',
+    sk: [
+      { n: 'Patada Ciclón', lv: 10, sp: 18, cd: 7, k: 'aoeSelf', r: 130, m: 'atk', x: 2.4, ki: 1, col: '#bff3ea', ic: 'whirl', d: 'Giro de patadas: 240% ATQ alrededor. Carga 1 Ki.' },
+      { n: 'Paso del Viento', lv: 14, sp: 20, cd: 22, k: 'buff', dur: 10, fx: { eva: .35, aspd: 1.3, vel: 1.25 }, col: '#7fd3c8', ic: 'dash', d: '+35% esquiva, +30% vel. de ataque y +25% velocidad por 10 s.' },
+    ] },
+  dragon: { base: 'luchador', n: 'Puño del Dragón Celeste', hidden: 1, col: '#7fe0ff', hpm: 1.15, atkm: 1.25, matkm: 1.2,
+    d: 'CLASE OCULTA. Su Ki toma forma de dragón azul que golpea con él.',
+    sk: [
+      { n: 'Dragón Ascendente', lv: 10, sp: 26, cd: 10, k: 'aoeTgt', r: 140, m: 'both', x: 3.2, delay: .4, kiCost: 2, col: '#7fe0ff', ic: 'bolt', d: 'Un dragón de Ki sube desde el suelo: 320% de (ATQ+MATQ)/2 en área. Gasta 2 Ki.' },
+      { n: 'Ojos del Dragón', lv: 14, sp: 30, cd: 40, k: 'buff', dur: 15, fx: { kiRegen: 1, crit: .2, atk: 1.2 }, col: '#7fe0ff', ic: 'eye', d: 'Cargas 1 Ki por segundo, +20% crítico y +20% daño por 15 s.' },
+    ] },
 };
 
 // ---------- Objetos equipables ----------
@@ -157,6 +189,8 @@ const BASES = {
   baculo:  { slot: 'arma',   n: 'Báculo',  f: 0, matk: 15 },
   arco:    { slot: 'arma',   n: 'Arco',    f: 0, atk: 13 },
   maza:    { slot: 'arma',   n: 'Maza',    f: 1, atk: 10, matk: 7 },
+  nudillos:{ slot: 'arma',   n: 'Nudillos',f: 0, atk: 12, aspd: .05 },
+  cinta:   { slot: 'cabeza', n: 'Cinta',   f: 1, def: 1, hp: 15, crit: .01 },
   casco:   { slot: 'cabeza', n: 'Yelmo',   f: 0, def: 3, hp: 20 },
   capucha: { slot: 'cabeza', n: 'Capucha', f: 1, def: 1, sp: 15 },
   cota:    { slot: 'cuerpo', n: 'Coraza',  f: 1, def: 6, hp: 40, heavy: 1 },
@@ -171,7 +205,7 @@ const EPI_ADJ  = [['Sombrío', 'Sombría'], ['Radiante', 'Radiante'], ['Feroz', 
 
 // Atributos extra aleatorios [clave, mínimo, máximo]. Los < 1 son porcentajes.
 const AFX = [['FUE', 1, 3], ['AGI', 1, 3], ['INT', 1, 3], ['VIT', 1, 3], ['DES', 1, 3], ['crit', .01, .03], ['hp', 10, 40], ['sp', 6, 24], ['robo', .01, .03], ['vel', 3, 8]];
-const STAT_N = { atk: 'ATQ', matk: 'MATQ', def: 'DEF', hp: 'Vida', sp: 'Maná', crit: 'Crítico', robo: 'Robo de vida', vel: 'Velocidad', FUE: 'FUE', AGI: 'AGI', INT: 'INT', VIT: 'VIT', DES: 'DES' };
+const STAT_N = { atk: 'ATQ', matk: 'MATQ', def: 'DEF', hp: 'Vida', sp: 'Maná', crit: 'Crítico', robo: 'Robo de vida', vel: 'Velocidad', aspd: 'Vel. de ataque', FUE: 'FUE', AGI: 'AGI', INT: 'INT', VIT: 'VIT', DES: 'DES' };
 
 // Legendarios con nombre propio y efecto único.
 const LEG = [
@@ -179,6 +213,7 @@ const LEG = [
   { n: 'Báculo del Eclipse',          base: 'baculo',  fx: 'eco',     d: 'Tus habilidades tienen 20% de probabilidad de lanzarse dos veces.' },
   { n: 'Arco Susurro de Tormenta',    base: 'arco',    fx: 'rafaga',  d: 'Cada 4.º ataque normal dispara una ráfaga de 3 proyectiles.' },
   { n: 'Maza del Juramento',          base: 'maza',    fx: 'luz',     d: 'Cada golpe normal te cura 3% de tu vida máxima.' },
+  { n: 'Puños del Amanecer Quieto',   base: 'nudillos',fx: 'eco',     d: 'Tus remates de Ki tienen 20% de probabilidad de no gastar las esferas.' },
   { n: 'Corona del Rey Sin Trono',    base: 'casco',   fx: 'jefes',   d: '+20% de daño contra jefes.' },
   { n: 'Capucha del Último Vigía',    base: 'capucha', fx: 'viento',  d: '+15% velocidad y habilidades 15% más rápidas.' },
   { n: 'Égida del Yunque Eterno',     base: 'cota',    fx: 'espinas', d: 'Devuelve 25% del daño que recibes.' },
@@ -199,6 +234,13 @@ const MATS = {
   corazon:  { n: 'Corazón del Alfa',    c: '#ff5a5a' },
   corona:   { n: 'Fragmento de Corona', c: '#ffd34a' },
   estrella: { n: 'Polvo de Estrella',   c: '#fff6a8' },
+  ambar:    { n: 'Caparazón Ámbar',     c: '#e8a33a' },
+  arenisca: { n: 'Núcleo de Arenisca',  c: '#d9b48a' },
+  sol:      { n: 'Lágrima de Sol',      c: '#ffcc33' },
+  cuarzo:   { n: 'Cuarzo Cantor',       c: '#9fe7ff' },
+  perla:    { n: 'Perla Abisal',        c: '#c9b8ff' },
+  escama:   { n: 'Escama de Marea',     c: '#3fc7c0' },
+  luna:     { n: 'Pétalo Lunar',        c: '#e9e4ff' },
 };
 
 // ---------- Recetas de forja ----------
@@ -237,6 +279,30 @@ const MOBS = {
              desc: 'Jefe de campo. El alfa de la manada: muerde en área y se enfurece a media vida, llamando a sus lobos.' },
   varkh:   { n: 'Varkh, el Rey Óseo', tier: 'mazmorra', hab: 'cripta',  lv: 15, hp: 7500, atk: 50, xp: 4000, g: [400, 600], sp: 75,  r: 34, agg: 260, boss: 2, undead: 1, respawn: 150, drops: [['corona', 1], ['esencia', 1], ['hueso', 1]], eq: 1, neq: 3,
              desc: 'Jefe de mazmorra. Golpe Sepulcral en área, lluvia de huesos y levanta esqueletos al 66% y 33% de vida. Pensado para party.' },
+  // ---- Dunas de Sal-Ámbar (nivel 14-20) ----
+  escaram: { n: 'Escarabajo Ámbar',   tier: 'medio',    hab: 'desierto', lv: 14, hp: 420,  atk: 34, xp: 160,  g: [10, 20],   sp: 60,  r: 15, agg: 0,   drops: [['ambar', .5], ['hierro', .2]], eq: .05,
+             desc: 'Rueda bolas de arena brillante. Su caparazón refleja el sol y ciega por un segundo.' },
+  golem:   { n: 'Gólem de Arenisca',  tier: 'elite',    hab: 'desierto', lv: 17, hp: 900,  atk: 46, xp: 260,  g: [14, 26],   sp: 45,  r: 20, agg: 150, drops: [['arenisca', .45], ['hierro', .3]], eq: .06,
+             desc: 'Lento y enorme. Cada 3 golpes da un pisotón en área: aléjate cuando levante el pie.' },
+  zahrek:  { n: 'Zahrek, Coloso Solar',tier: 'campo',   hab: 'desierto', lv: 20, hp: 6200, atk: 62, xp: 3200, g: [200, 320], sp: 55,  r: 34, agg: 240, boss: 1, respawn: 120, drops: [['sol', 1], ['arenisca', 1], ['ambar', 1]], eq: 1, neq: 2,
+             desc: 'Jefe de campo de las dunas. Su núcleo se calienta: a media vida libera rayos de sol en cruz que hay que esquivar.' },
+  // ---- Gruta Cristalina (mazmorra, nivel 18-24) ----
+  cristal: { n: 'Brotín de Cuarzo',   tier: 'medio',    hab: 'gruta',    lv: 18, hp: 600,  atk: 40, xp: 220,  g: [12, 22],   sp: 50,  r: 14, agg: 120, drops: [['cuarzo', .45]], eq: .05,
+             desc: 'Pariente cristalino del Brotín. Al morir estalla en esquirlas: no lo mates rodeado.' },
+  murcuarzo:{ n: 'Murciélago Prisma', tier: 'elite',    hab: 'gruta',    lv: 20, hp: 520,  atk: 48, xp: 280,  g: [12, 24],   sp: 125, r: 12, agg: 210, fly: 1, drops: [['cuarzo', .35], ['esencia', .1]], eq: .06,
+             desc: 'Refracta la luz de la gruta. Vuela en zigzag y se vuelve invisible un instante tras atacar.' },
+  lyra:    { n: 'Lyra, Reina de Cristal', tier: 'mazmorra', hab: 'gruta', lv: 24, hp: 16000, atk: 70, xp: 9000, g: [700, 1000], sp: 60, r: 36, agg: 260, boss: 2, respawn: 180, drops: [['cuarzo', 1], ['estrella', 1], ['corona', 1]], eq: 1, neq: 3,
+             desc: 'Jefa de mazmorra. Canta y los cristales del suelo vibran: hay que romper 4 pilares para quitarle el escudo. A 30% encierra a un jugador en cristal y la party debe liberarlo.' },
+  // ---- Templo Sumergido (mazmorra, nivel 26-32) ----
+  marea:   { n: 'Centinela de Marea', tier: 'elite',    hab: 'templo',   lv: 27, hp: 1500, atk: 66, xp: 420,  g: [18, 34],   sp: 55,  r: 17, agg: 200, drops: [['escama', .45], ['perla', .1]], eq: .06,
+             desc: 'Armadura vacía llena de agua. Débil al rayo; inmune a la ralentización.' },
+  medusa:  { n: 'Medusa Farol',       tier: 'medio',    hab: 'templo',   lv: 26, hp: 800,  atk: 50, xp: 300,  g: [14, 26],   sp: 70,  r: 13, agg: 160, fly: 1, drops: [['perla', .2], ['escama', .3]], eq: .05,
+             desc: 'Flota y alumbra los pasillos. Si la matas, el pasillo se oscurece y aparecen más monstruos.' },
+  thalass: { n: 'Thalass, Voz del Abismo', tier: 'mazmorra', hab: 'templo', lv: 32, hp: 30000, atk: 88, xp: 16000, g: [1200, 1600], sp: 55, r: 40, agg: 280, boss: 2, respawn: 240, drops: [['perla', 1], ['escama', 1], ['corona', 1]], eq: 1, neq: 3,
+             desc: 'Jefe final de la mazmorra. Inunda la sala por fases: la party sube a plataformas mientras el agua sube. Pensado para 5 jugadores con roles.' },
+  // ---- Evento de temporada ----
+  lunar:   { n: 'Conejo Lunar',       tier: 'especial', hab: 'pradera',  lv: 10, hp: 500,  atk: 0,  xp: 800,  g: [60, 100],  sp: 130, r: 13, agg: 0,   flee: 1, rare: 1, event: 'lunar', drops: [['luna', 1]], eq: .5,
+             desc: 'Solo aparece durante el Festival de la Luna Llena. Suelta Pétalos Lunares para canjear el traje del evento.' },
 };
 
 // ---------- Cartas ----------
@@ -260,6 +326,16 @@ const CARDS = {
   dorado:  { slot: 'acc',    d: '+15% de oro y +5% de probabilidad de botín Raro o mejor.' },
   alfa:    { slot: 'arma',   d: '+20% ATQ. Cada crítico te da +10% de vel. de ataque por 3 s.' },
   varkh:   { slot: 'cuerpo', d: 'Al recibir un golpe mortal sobrevives con 1 de vida (una vez cada 5 min).' },
+  escaram: { slot: 'cuerpo', d: '+6% DEF y 5% de probabilidad de cegar al atacante 1 s.' },
+  golem:   { slot: 'cuerpo', d: '+8% de vida máxima. No te pueden empujar.' },
+  zahrek:  { slot: 'arma',   d: 'Cada 10 golpes lanzas un rayo de sol en línea (250% ATQ).' },
+  cristal: { slot: 'acc',    d: '+3% crítico y +10% de daño crítico.' },
+  murcuarzo:{ slot: 'acc',   d: '+4% de esquiva.' },
+  lyra:    { slot: 'acc',    d: 'Escudo de cristal que absorbe 10% de tu vida cada 30 s.' },
+  marea:   { slot: 'cuerpo', d: '-20% de daño de agua y no te pueden ralentizar.' },
+  medusa:  { slot: 'cabeza', d: '+20 de maná y regeneras maná 10% más rápido.' },
+  thalass: { slot: 'arma',   d: '+15% de daño. Tus críticos aplican Marea: -15% DEF al objetivo por 4 s.' },
+  lunar:   { slot: 'cabeza', d: '+5% de experiencia (sin efecto en combate).' },
 };
 // Ranuras para cartas según rareza del equipo [mínimo, máximo].
 const SOCKETS = [[0, 1], [1, 1], [1, 2], [2, 3]];
@@ -270,7 +346,58 @@ const AURAS = {
   cazador:  { n: 'Cazador de Jefes',    c: '#ff4a4a', d: 'Derrota 100 jefes (de campo o mazmorra).' },
   forjador: { n: 'Maestro Forjador',    c: '#ff9a1f', d: 'Forja 3 objetos Legendarios y llega a maestría 20.' },
   leyenda:  { n: 'Leyenda de Elarion',  c: '#ffe08a', d: 'Completa todas las misiones ocultas, desbloquea una clase oculta y refina un arma a +10.' },
+  abisal:   { n: 'Señor del Abismo',    c: '#3fc7c0', d: 'Derrota a Thalass en dificultad Pesadilla sin que caiga nadie de tu party.' },
 };
+
+// ---------- Mundo: zonas abiertas y su paleta ----------
+// pal: [cielo, suelo, acento]. Cada zona tiene su color dominante para que el jugador sepa dónde está sin mirar el mapa.
+const ZONAS = {
+  pradera: { n: 'Praderas de Lumen',   lv: [1, 6],   pal: ['#bfe6ff', '#6cc24a', '#ffd34a'], d: 'Pueblo inicial, huertos y colinas suaves. Música alegre, cielo despejado.' },
+  bosque:  { n: 'Bosque Umbrío',       lv: [5, 12],  pal: ['#9fc7c0', '#25503b', '#c38bff'], d: 'Niebla baja, hongos que brillan y claros con ruinas. El alfa vive en el claro noreste.' },
+  desierto:{ n: 'Dunas de Sal-Ámbar',  lv: [14, 20], pal: ['#ffe0a8', '#d9b48a', '#ff8a3d'], d: 'Arena dorada con cristales de sal. Ciclo día/noche marcado: de noche salen otros monstruos.' },
+  costa:   { n: 'Costa de las Mareas', lv: [22, 30], pal: ['#a8e6ff', '#3fc7c0', '#c9b8ff'], d: 'Acantilados, faros y la entrada al Templo Sumergido que aparece con la marea baja.' },
+};
+
+// ---------- Mazmorras (instancias solo para tu party) ----------
+// jug: tamaño de party. dif: dificultades disponibles. entradas: veces con botín por semana.
+const MAZMORRAS = {
+  cripta: { n: 'Cripta de Varkh',    zona: 'bosque',   lv: 12, jug: [1, 5], jefe: 'varkh',   dif: ['Normal', 'Difícil'], entradas: 5,
+            pal: ['#3b2a5c', '#120c1f', '#c38bff'], d: 'Pasillos de piedra con velas moradas. 3 salas y el trono de Varkh. Muro agrietado con secreto.' },
+  gruta:  { n: 'Gruta Cristalina',   zona: 'desierto', lv: 20, jug: [3, 5], jefe: 'lyra',    dif: ['Normal', 'Difícil', 'Pesadilla'], entradas: 4,
+            pal: ['#1d3550', '#0b1424', '#9fe7ff'], d: 'Cuevas de cristal que suenan al golpearlas. Puzle de luz: girar prismas para abrir la sala de Lyra.' },
+  templo: { n: 'Templo Sumergido',   zona: 'costa',    lv: 28, jug: [5, 5], jefe: 'thalass', dif: ['Normal', 'Difícil', 'Pesadilla'], entradas: 3,
+            pal: ['#123a44', '#06161c', '#3fc7c0'], d: 'Ruinas bajo el mar con burbujas de aire. El nivel del agua cambia por fases. Requiere tanque, sanador y daño.' },
+};
+
+// ---------- Eventos programados (hora del servidor) ----------
+// cuando: texto para mostrar. dias: 0=domingo … 6=sábado. hora: inicio. dur: minutos.
+const EVENTOS = [
+  { id: 'jefeMundo', n: 'Despertar del Coloso', dias: [0, 1, 2, 3, 4, 5, 6], hora: ['13:00', '21:00'], dur: 30,
+    d: 'Zahrek aparece en las dunas para todo el servidor. Botín según el daño que hagas. Suma para el aura Cazador de Jefes.' },
+  { id: 'invasion', n: 'Invasión de Huesos', dias: [2, 4], hora: ['20:00'], dur: 20,
+    d: 'Los esqueletos de Varkh atacan el pueblo. Defiéndelo en oleadas: la mejor ronda da cofres de materiales.' },
+  { id: 'carrera', n: 'Carrera de Brotines', dias: [6], hora: ['18:00'], dur: 15,
+    d: 'Persigue Brotines Dorados por la pradera. Premio: Polvo de Estrella y títulos de temporada.' },
+  { id: 'arena', n: 'Arena de Campeones', dias: [5], hora: ['21:30'], dur: 60,
+    d: 'Duelos 1 contra 1 y 3 contra 3 con equipo igualado. Solo da títulos y trajes de temporada (sin estadísticas).' },
+  { id: 'lunar', n: 'Festival de la Luna Llena', temporada: 'Una semana al mes', dur: 0,
+    d: 'Aparece el Conejo Lunar. Sus Pétalos se canjean por el traje "Kimono de Luna" (se gana jugando, no se vende).' },
+];
+
+// ---------- Diarias y semanales ----------
+// Se reinician a las 05:00. Dan poco cada una, pero completarlas todas da un cofre.
+const DIARIAS = [
+  { n: 'Caza del día',        k: 'kill',  n2: 30, d: 'Derrota 30 monstruos de tu nivel (±5).',               premio: 'XP + 1 cofre de materiales' },
+  { n: 'Encargo de la forja', k: 'craft', n2: 1,  d: 'Forja o refina 1 pieza con Mara.',                     premio: 'Oro + Mineral de Hierro' },
+  { n: 'Mazmorra rápida',     k: 'dung',  n2: 1,  d: 'Termina cualquier mazmorra (sirve en Normal).',        premio: 'XP + materiales de esa mazmorra' },
+  { n: 'Ayuda al novato',     k: 'party', n2: 1,  d: 'Completa algo en party con un jugador 10 niveles menor.', premio: 'Puntos de Mentor (títulos y trajes)' },
+  { n: 'Tablón del pueblo',   k: 'board', n2: 3,  d: 'Entrega 3 encargos del tablón (recolectar, cazar, entregar).', premio: 'Oro + reputación' },
+];
+const SEMANALES = [
+  { n: 'Cazador de jefes',  d: 'Derrota 5 jefes de campo o de mazmorra.', premio: 'Cofre épico de materiales' },
+  { n: 'Explorador',        d: 'Descubre 1 secreto o completa 1 misión oculta.', premio: 'Llave de cofre antiguo' },
+  { n: 'Pesadilla',         d: 'Termina una mazmorra en dificultad Pesadilla.', premio: 'Fragmento de Corona' },
+];
 
 // ---------- Tienda: SOLO apariencia. Sin estadísticas, sin brillo, sin auras. ----------
 const SHOP = {

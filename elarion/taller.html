@@ -96,6 +96,7 @@ th{color:var(--mut);font-size:12px}
 td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:16px}
 .box{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:16px}
+.pal{display:inline-flex;gap:3px;vertical-align:middle;margin-left:6px}.pal i{width:12px;height:12px;border-radius:4px;border:1px solid #fff3}
 .box h3{margin-top:0}
 .box ul{margin:6px 0;padding-left:20px}.box li{margin:4px 0}
 .gold{background:linear-gradient(160deg,rgba(242,193,78,.16),rgba(242,193,78,.04));border-color:rgba(242,193,78,.35)}
@@ -164,11 +165,16 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
       <li>Nada de lo comprado da daño, vida, brillo ni aura: así, un personaje veterano siempre se distingue de uno que solo compró.</li></ul></div>
   </div>
   <div class="two">
-    <div class="box"><h3>Clases</h3><p>4 clases base. A nivel 10 cada una se divide en 2 ramas normales y 1 <b>clase oculta</b> que solo se desbloquea con una cadena de misiones secretas. En total hay 16 clases: 4 base, 8 ramas normales y 4 ocultas. Más adelante: segunda rama a nivel 40.</p></div>
+    <div class="box"><h3>Clases</h3><p>5 clases base (Guardián, Arcanista, Rastreador, Clérigo y Luchador). A nivel 10 cada una se divide en 2 ramas normales y 1 <b>clase oculta</b> que solo se desbloquea con una cadena de misiones secretas. En total hay 20 clases: 5 base, 10 ramas normales y 5 ocultas. Más adelante: segunda rama a nivel 40.</p></div>
     <div class="box"><h3>Equipo y forja</h3><p>El mejor equipo no se compra: se forja con materiales de monstruos y jefes. Cada forja sube tu maestría, y con más maestría aumenta la probabilidad de sacar Épico o Legendario. El refinado +1 a +10 puede fallar desde +5.</p></div>
     <div class="box"><h3>Misiones secretas</h3><p>No aparecen en ningún tablón. Se descubren haciendo cosas: matar muchos de un monstruo, leer una piedra con runas, golpear una pared que suena hueca. Desbloquean clases ocultas, recetas legendarias y monstruos raros.</p></div>
     <div class="box"><h3>Multijugador</h3><p>Mundo abierto compartido. Parties de hasta 5 con experiencia repartida y botín por turnos o libre. Las mazmorras se crean solo para tu party. Los jefes de mundo aparecen para todos, y el botín se reparte según el daño que hizo cada uno.</p></div>
   </div>
+  <div class="two">
+    <div class="box"><h3>Estilo visual</h3><p>Personajes de <b>unas 5 cabezas de alto</b>: cabeza grande, cuerpo compacto, ojos expresivos y colores planos. El equipo se lee desde la cámara de MMO: hombreras, escudos y capas grandes, y el brillo crece con la rareza y el refinado. Cada zona tiene su color dominante. Guía completa en <code>ESTILO.md</code>.</p></div>
+    <div class="box"><h3>Fluidez primero</h3><p>El juego debe ir a 60 cuadros por segundo en un celular medio. Por eso: materiales compartidos, partículas con tope, sombras solo del personaje y detalle que baja solo si el equipo no da. Lo bonito nunca puede costar trabas.</p></div>
+  </div>
+  <div id="mundo"></div>
   <h3 style="margin-top:28px">Hoja de ruta</h3>
   <div class="road">
     <div class="now"><b>Fase 1 · Diseño (ahora).</b> Este taller: clases, ramas, monstruos, cartas y reglas en 3D para ir afinando.</div>
@@ -255,6 +261,10 @@ const DES={
   sumo:{cloth:'#f4efe2',body:'robe',helm:'mitre',wpn:'scepter',halo:'#fff1a0',cape:'#fff1c2'},
   monje:{cloth:'#d98a1f',body:'gi',helm:'band',wpn:'fists',beads:1},
   oraculo:{cloth:'#2c3a7a',body:'robe',helm:'starcrown',wpn:'eye',orbit:['#c7d6ff','#9fb8ff','#ffffff']},
+  luchador:{cloth:'#c0392b',body:'gi',helm:'band',wpn:'fists'},
+  campeon:{cloth:'#2b2f3a',body:'gi',helm:'band',wpn:'fists',beads:1,orbit:['#ffd34a','#ffb347','#fff1a0']},
+  danzante:{cloth:'#2f8f8b',body:'gi',helm:'band',wpn:'fists',scarf:'#bff3ea'},
+  dragon:{cloth:'#1f3550',body:'gi',helm:'band',wpn:'fists',cape:'#1f4a6a',orbit:['#7fe0ff','#bff6ff','#3f9fff']},
 };
 const BASE_OF=k=>CL[k]?k:ADV[k].base;
 
@@ -464,10 +474,11 @@ function buildWolf(o){const s=o.s||1,g=new T.Group(),b=grp(g);g.scale.setScalar(
   ticks.push(t=>{tail.rotation.y=Math.sin(t*6)*.4;b.position.y=Math.sin(t*2)*.02;hd.rotation.z=Math.sin(t*1.3)*.06});
   b.rotation.y=-Math.PI/2+.5;return g}
 let P_=null;
-function buildBat(){const g=new T.Group(),b=grp(g,[0,1.5,0]);add(b,sph(.32,20,14),M('#4a2f6b'),[0,0,0]);
-  eyes(b,[0,.05,.27,.12],.06,'#ffe066',true);for(const s of[-1,1]){add(b,cone(.1,.25,4),M('#4a2f6b'),[s*.17,.32,0],[0,0,-s*.3]);add(b,cone(.025,.08,4),M('#fff'),[s*.06,-.15,.27],[Math.PI,0,0],[1,1,1],0)}
+function buildBat(o={}){const bc=o.c||'#4a2f6b',wc=o.w||'#352048',g=new T.Group(),b=grp(g,[0,1.5,0]);add(b,sph(.32,20,14),o.prism?B(bc,.85):M(bc),[0,0,0]);
+  eyes(b,[0,.05,.27,.12],.06,o.eye||'#ffe066',true);for(const s of[-1,1]){add(b,cone(.1,.25,4),M(bc),[s*.17,.32,0],[0,0,-s*.3]);add(b,cone(.025,.08,4),M('#fff'),[s*.06,-.15,.27],[Math.PI,0,0],[1,1,1],0)}
+  if(o.prism)glow(b,bc,1.4,[0,0,0],.35);
   const sh=new T.Shape();sh.moveTo(0,0);sh.lineTo(1.1,.35);sh.quadraticCurveTo(1,.1,1.05,-.15);sh.quadraticCurveTo(.85,-.05,.75,-.3);sh.quadraticCurveTo(.6,-.1,.45,-.3);sh.quadraticCurveTo(.3,-.1,0,-.15);
-  const wings=[];for(const s of[-1,1]){const w=grp(b,[s*.2,0,0]);const m=new T.Mesh(new T.ShapeGeometry(sh),M('#352048',{side:T.DoubleSide}));m.scale.set(s,1,1);w.add(m);wings.push([w,s])}
+  const wings=[];for(const s of[-1,1]){const w=grp(b,[s*.2,0,0]);const m=new T.Mesh(new T.ShapeGeometry(sh),o.prism?B(wc,.6):M(wc,{side:T.DoubleSide}));m.scale.set(s,1,1);w.add(m);wings.push([w,s])}
   ticks.push(t=>{b.position.y=1.5+Math.sin(t*3)*.15;for(const[w,s]of wings)w.rotation.y=s*Math.sin(t*14)*.8});
   const sd=new T.Mesh(new T.CircleGeometry(.4,24),B('#000',.25));sd.rotation.x=-Math.PI/2;sd.position.y=.07;g.add(sd);return g}
 function buildSkel(o={}){const s=o.s||1,g=new T.Group(),b=grp(g);g.scale.setScalar(s);const bone=M('#ece4cf');
@@ -487,24 +498,86 @@ function buildSkel(o={}){const s=o.s||1,g=new T.Group(),b=grp(g);g.scale.setScal
     emitter(g,{n:22,color:'#9a5bff',size:.3,area:.9,h:2.2,sp:.5,sway:.1});glow(g,'#7a3bff',3,[0,1,0],.25)}
   ticks.push(t=>{b.position.y=Math.sin(t*2)*.02;hd.rotation.y=Math.sin(t*.9)*.25;hd.children[1]&&(hd.children[1].position.y=-.27-Math.max(0,Math.sin(t*3))*.04)});
   return g}
+// Brotín de cuarzo: misma silueta tierna que el Brotín, pero de cristal con púas.
+function buildCrystalBrotin(){const g=new T.Group(),b=grp(g);const cm=M('#8fdcff',{emissive:'#3fa8ff',emissiveIntensity:.25});
+  add(b,new T.IcosahedronGeometry(.58,1),cm,[0,.52,0],[0,0,0],[1,.86,1]);eyes(b,[0,.62,.48,.2],.09,'#000');
+  const sp=[];for(let i=0;i<5;i++){const a=i/5*Math.PI*2;sp.push(add(b,cone(.1,.45,5),M('#c9f3ff',{emissive:'#7fe0ff',emissiveIntensity:.4}),[Math.cos(a)*.3,1.0,Math.sin(a)*.3],[Math.sin(a)*.4,0,-Math.cos(a)*.4],[1,1,1],0))}
+  glow(b,'#7fe0ff',1.6,[0,.6,0],.3);
+  ticks.push(t=>{const k=Math.abs(Math.sin(t*2.6));b.position.y=k*.2;b.scale.set(1+(1-k)*.07,1-(1-k)*.09,1+(1-k)*.07);b.rotation.y=Math.sin(t)*.2});return g}
+// Escarabajo: caparazón brillante y patas cortas.
+function buildBeetle(){const g=new T.Group(),b=grp(g,[0,.45,0]);const sh=M('#e8a33a',{emissive:'#ff8a1f',emissiveIntensity:.15}),dk=M('#5a3a1a');
+  add(b,sph(.55,24,16),sh,[0,.12,0],[0,0,0],[1.35,.75,1]);add(b,box(.04,.05,1.0),M('#ffd27a'),[0,.52,0],[0,0,0],[1,1,1],0);
+  add(b,sph(.3,18,12),dk,[.68,0,0]);eyes(b,[.86,.06,0,.14],.07,'#000');add(b,cone(.06,.4,6),dk,[.95,.3,0],[0,0,-.9]);
+  const legs=[];for(const x of[-.35,0,.35])for(const s of[-1,1]){const l=grp(b,[x,-.1,s*.42]);add(l,cyl(.04,.03,.4,6),dk,[0,-.15,s*.1],[s*.5,0,0]);legs.push([l,s,x])}
+  const ball=add(g,sph(.35,16,12),M('#d9b48a'),[-1.05,.35,0]);
+  ticks.push(t=>{for(const[l,s,x]of legs)l.rotation.x=s*Math.sin(t*8+x*6)*.3;b.position.y=.45+Math.abs(Math.sin(t*8))*.03;ball.rotation.z=t*2});return g}
+// Gólem: bloques apilados. crystal: versión de cuarzo (jefa Lyra). sun: núcleo solar (Zahrek).
+function buildGolem(o={}){const s=o.s||1,g=new T.Group(),b=grp(g);g.scale.setScalar(s);
+  const st=o.crystal?M('#8fdcff',{emissive:'#3fa8ff',emissiveIntensity:.2}):M(o.c||'#d9b48a'),dk=M(o.dk||'#a9805a');
+  add(b,box(1.1,.9,.75),st,[0,1.35,0]);add(b,box(.8,.45,.6),dk,[0,.75,0]);
+  const hd=grp(b,[0,2.0,.05]);add(hd,box(.5,.42,.45),st,[0,0,0]);for(const k of[-1,1]){add(hd,box(.1,.06,.02),B(o.eye||'#ffcc33'),[k*.12,.02,.23],[0,0,0],[1,1,1],0);glow(hd,o.eye||'#ffcc33',.35,[k*.12,.02,.26],.9)}
+  const core=add(b,new T.OctahedronGeometry(.22),Mg(o.core||'#ffcc33',.9),[0,1.4,.4],[0,0,0],[1,1,1],0);glow(b,o.core||'#ffcc33',1.3,[0,1.4,.45],.7);
+  const arms=[];for(const k of[-1,1]){const a=grp(b,[k*.75,1.65,0]);add(a,box(.4,.4,.4),dk,[0,0,0]);add(a,box(.42,.85,.42),st,[0,-.6,0]);add(a,box(.5,.4,.5),dk,[0,-1.15,0]);arms.push(a)}
+  for(const k of[-1,1]){const l=grp(b,[k*.3,.55,0]);add(l,box(.4,.6,.45),st,[0,-.25,0])}
+  if(o.crystal)for(let i=0;i<7;i++){const a=i/7*Math.PI*2;add(b,cone(.14,.6+Math.random()*.4,5),M('#c9f3ff',{emissive:'#7fe0ff',emissiveIntensity:.5}),[Math.cos(a)*.45,1.9,Math.sin(a)*.3-.1],[Math.sin(a)*.5,0,-Math.cos(a)*.5],[1,1,1],0)}
+  if(o.crystal){add(hd,tor(.24,.03),Mg('#e9f7ff',.6),[0,.3,0],[Math.PI/2,0,0],[1,1,1],0);emitter(g,{n:16,color:'#bff6ff',size:.18,area:1,h:2.6,sp:.4,sway:.1})}
+  if(o.sun){emitter(g,{n:18,color:'#ffb347',size:.22,area:.9,h:2.6,sp:.8,sway:.06});glow(g,'#ff9a1f',3.2,[0,1.4,0],.22)}
+  ticks.push(t=>{b.position.y=Math.abs(Math.sin(t*1.2))*.04;arms[0].rotation.x=Math.sin(t*1.2)*.15;arms[1].rotation.x=-Math.sin(t*1.2)*.15;core.rotation.y=t*1.5;hd.rotation.y=Math.sin(t*.7)*.2});return g}
+// Medusa farol: campana translúcida que alumbra.
+function buildJelly(){const g=new T.Group(),b=grp(g,[0,1.6,0]);
+  add(b,new T.SphereGeometry(.5,24,14,0,Math.PI*2,0,Math.PI*.55),B('#c9b8ff',.7),[0,0,0],[0,0,0],[1,.8,1],0);
+  add(b,sph(.22,16,12),Mg('#fff3c4',1),[0,-.02,0],[0,0,0],[1,1,1],0);glow(b,'#ffe9a8',1.8,[0,0,0],.6);eyes(b,[0,.12,.42,.14],.05,'#000');
+  const ten=[];for(let i=0;i<6;i++){const a=i/6*Math.PI*2,t2=grp(b,[Math.cos(a)*.3,-.05,Math.sin(a)*.3]);add(t2,cyl(.03,.01,.9,5),B('#c9b8ff',.55),[0,-.45,0],[0,0,0],[1,1,1],0);ten.push([t2,i])}
+  ticks.push(t=>{b.position.y=1.6+Math.sin(t*1.6)*.18;b.scale.y=1+Math.sin(t*3.2)*.06;for(const[t2,i]of ten)t2.rotation.z=Math.sin(t*2+i)*.25});return g}
+// Centinela de marea / Thalass: armadura vacía llena de agua.
+function buildTide(o={}){const s=o.s||1,g=new T.Group(),b=grp(g);g.scale.setScalar(s);const ar=M(o.c||'#2d6f78'),tr=M('#c9b26a'),wa=B('#3fc7c0',.55);
+  for(const k of[-1,1]){const l=grp(b,[k*.2,.8,0]);add(l,cyl(.12,.1,.8,10),ar,[0,-.4,0]);add(l,box(.26,.12,.36),ar,[0,-.8,.05])}
+  add(b,cyl(.42,.32,.9,16),ar,[0,1.3,0]);add(b,tor(.4,.04),tr,[0,1.72,0],[Math.PI/2,0,0],[1,1,1],0);add(b,sph(.3,16,12),wa,[0,1.35,.15],[0,0,0],[1,1.3,.6],0);
+  const hd=grp(b,[0,2.0,0]);add(hd,cyl(.24,.26,.38,14),ar,[0,0,0]);add(hd,box(.3,.06,.05),B('#bff6ff'),[0,0,.25],[0,0,0],[1,1,1],0);glow(hd,'#3fc7c0',.8,[0,0,.28],.8);
+  for(const k of[-1,1]){const a=grp(b,[k*.55,1.65,0],[0,0,k*.2]);add(a,sph(.2,14,10),ar,[0,0,0]);add(a,cyl(.09,.08,.7,8),ar,[0,-.4,0])}
+  const sp=grp(b,[.65,1.3,.15]);add(sp,cyl(.03,.03,2.2,6),tr,[0,.3,0]);for(const k of[-1,0,1])add(sp,cone(.05,.3,4),tr,[k*.1,1.5,0],[0,0,-k*.3]);
+  if(o.boss){for(let i=0;i<5;i++)add(hd,cone(.06,.4,4),tr,[Math.cos(i)*.2,.3,Math.sin(i)*.1],[0,0,(i-2)*.25]);emitter(g,{n:24,color:'#7fe9e0',size:.25,area:1.2,h:3,sp:.6,sway:.14});glow(g,'#3fc7c0',3.4,[0,1.4,0],.25)}
+  emitter(g,{n:8,color:'#bff6ff',size:.1,area:.4,h:2,sp:.5,sway:.04,y0:.6});
+  ticks.push(t=>{b.position.y=Math.sin(t*1.5)*.03;hd.rotation.y=Math.sin(t*.8)*.25;sp.rotation.z=Math.sin(t*1.5)*.05});return g}
+// Conejo lunar del evento: pequeño y brillante.
+function buildMoonRabbit(){const g=new T.Group(),b=grp(g);const w=M('#f4f1ff'),p=M('#ffc7e0');
+  add(b,sph(.42,22,16),w,[0,.45,0],[0,0,0],[1,.9,1]);add(b,sph(.3,20,14),w,[.25,.9,0]);eyes(b,[.48,.95,0,.12],.06,'#000');
+  for(const k of[-1,1]){const e=grp(b,[.2,1.15,k*.1],[k*.15,0,-.15]);add(e,sph(.09,12,8),w,[0,.25,0],[0,0,0],[1,3.2,.6]);add(e,sph(.05,10,8),p,[.02,.25,0],[0,0,0],[1,2.6,.4],0)}
+  add(b,sph(.12,12,8),w,[-.42,.45,0]);add(b,tor(.2,.025),Mg('#fff6a8',.8),[0,1.25,0],[Math.PI/2,0,0],[1,1,1],0);
+  emitter(g,{n:14,color:'#e9e4ff',size:.16,area:.7,h:1.6,sp:.5,sway:.08});glow(g,'#d8d0ff',2,[0,.6,0],.3);
+  ticks.push(t=>{const k=Math.abs(Math.sin(t*4));b.position.y=k*.3});return g}
 const MOBDES={
   brotin:()=>buildBrotin(false),dorado:()=>buildBrotin(true),grillon:buildGrillon,seton:buildSeton,
+  escaram:buildBeetle,golem:()=>buildGolem(),zahrek:()=>buildGolem({s:1.5,c:'#e6c48f',dk:'#b8864a',core:'#ffcc33',eye:'#ff8a3d',sun:1}),
+  cristal:buildCrystalBrotin,murcuarzo:()=>buildBat({c:'#7fd6ff',w:'#bff0ff',eye:'#ffffff',prism:1}),lyra:()=>buildGolem({s:1.35,crystal:1,dk:'#4a78a8',core:'#e9f7ff',eye:'#bff6ff'}),
+  marea:()=>buildTide(),medusa:buildJelly,thalass:()=>buildTide({s:1.6,c:'#1d4f5a',boss:1}),lunar:buildMoonRabbit,
   lobo:()=>buildWolf({c:'#8d939e',eye:'#ffd34a'}),
   alfa:()=>buildWolf({c:'#4a4e5e',belly:'#8a8f9a',eye:'#ff2a2a',eyeGlow:1,mane:1,scar:1,s:1.6}),
   murci:buildBat,esque:()=>buildSkel(),varkh:()=>buildSkel({s:1.55,crown:1,big:1,eye:'#c38bff'}),
 };
-const HAB={pradera:['#3f6e48','#16241c'],bosque:['#25503b','#0d1b17'],cripta:['#3b2a5c','#120c1f']};
+const HAB={pradera:['#3f6e48','#16241c'],bosque:['#25503b','#0d1b17'],cripta:['#3b2a5c','#120c1f'],desierto:['#a8743a','#2a1a0c'],gruta:['#1d3550','#0b1424'],templo:['#123a44','#06161c']};
 
 /* ================= Modelo anime (VRoid / VRM) ================= */
-let VR=null,vrLoading=null,gear=[];const VB={},VMATS={};
+/* Cada clase carga su propio personaje VRoid (VRM 0.0) desde modelos/<clase>.vrm.
+   Si no existe, usa el de su clase base y, si tampoco, el modelo genérico base-anime.vrm. */
+let VR=null,VRCUSTOM=false,gear=[],VB={},VMATS={};const VFILE={},VCLS={},VREADY={};
 const BONES=['hips','spine','chest','upperChest','neck','head','rightUpperArm','rightLowerArm','rightHand','leftUpperArm','leftLowerArm','leftHand','rightLowerLeg','leftLowerLeg','rightUpperLeg','leftUpperLeg'];
-function loadVRM(){if(vrLoading)return vrLoading;
-  const urls=location.protocol==='file:'||/localhost|127\.0\.0\.1/.test(location.hostname)?['modelos/base-anime.vrm']:['/_blob/1591f9f61013ee4799825851882c590d','modelos/base-anime.vrm'];
-  vrLoading=new Promise((res,rej)=>{const tryLoad=(i)=>new T.GLTFLoader().load(urls[i],gl=>{THREE_VRM.VRMUtils.removeUnnecessaryJoints(gl.scene);
-    THREE_VRM.VRM.from(gl).then(v=>{VR=v;
-      v.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false;(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(!m.name)return;(VMATS[m.name]=VMATS[m.name]||[]).push(m)})}
+const BASE_VRM='modelos/base-anime.vrm';
+// Los nombres de material de VRoid Studio vienen como "N00_000_00_Body_00_SKIN (Instance)": se reducen a "Body", "Tops", etc.
+const MATKEYS=['FaceMouth','EyeWhite','FaceEyeline','FaceEyelash','FaceBrow','EyeIris','EyeHighlight','EyeExtra','HairBack','Hair','Face','Body','Bottoms','Tops','Shoes','Accessory'];
+function matKey(n){const s=n.replace(/\s*\(Instance\)/g,'');if(MATKEYS.includes(s))return s;
+  for(const k of MATKEYS)if(new RegExp('(^|_)'+k+'(_|\\d|$)').test(s))return k;return /HAIR/i.test(s)?'Hair':s}
+function loadVRMFile(url){return VFILE[url]||(VFILE[url]=new Promise((res,rej)=>new T.GLTFLoader().load(url,gl=>{THREE_VRM.VRMUtils.removeUnnecessaryJoints(gl.scene);
+    THREE_VRM.VRM.from(gl).then(v=>{const mats={},bones={};
+      v.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false;(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(!m.name)return;const k=matKey(m.name);(mats[k]=mats[k]||[]).push(m)})}
         if(o.name==='vrmColliderSphere')o.visible=false});
-      for(const b of BONES)VB[b]=v.humanoid.getBoneNode(b);res(v)},rej)},undefined,e=>{if(i+1<urls.length)tryLoad(i+1);else rej(e)});tryLoad(0)});return vrLoading}
+      for(const b of BONES)bones[b]=v.humanoid.getBoneNode(b);res({v,mats,bones,custom:url!==BASE_VRM&&!url.startsWith('/_blob/')})},rej)},undefined,rej)).catch(e=>{delete VFILE[url];throw e}))}
+function loadVRM(id){if(VCLS[id])return VCLS[id];
+  const a=ADV[id],own=[id].concat(a?[a.base]:[]).map(k=>'modelos/'+k+'.vrm');
+  const local=location.protocol==='file:'||/localhost|127\.0\.0\.1/.test(location.hostname);
+  const urls=own.concat(local?[]:['/_blob/1591f9f61013ee4799825851882c590d'],[BASE_VRM]);
+  return VCLS[id]=new Promise((res,rej)=>{const go=i=>loadVRMFile(urls[i]).then(e=>{VREADY[id]=e;res(e)},e=>i+1<urls.length?go(i+1):(delete VCLS[id],rej(e)));go(0)})}
+function useVRM(e){VR=e.v;VB=e.bones;VMATS=e.mats;VRCUSTOM=e.custom}
 function tint(name,hex,k=1){const c=new T.Color(hex);for(const m of VMATS[name]||[]){if(m.color&&m.color.set)m.color.set(Math.min(1.6,c.r*k),Math.min(1.6,c.g*k),Math.min(1.6,c.b*k),1);
   if(m.shadeColor&&m.shadeColor.set)m.shadeColor.set(c.r*k*.62,c.g*k*.62,c.b*k*.66,1)}}
 function hairVis(v){for(const n of['Hair','HairBack'])for(const m of VMATS[n]||[])m.visible=v}
@@ -518,8 +591,9 @@ function buildVRMHero(id,o){
   const d=DES[id],adv=ADV[id],g=new T.Group(),P={vrm:true};clearGear();g.add(VR.scene);
   const clothC=d.cloth||CLOTH[o.cloth],acC=CLOTH[o.cloth],rc=RAR[o.rar].c;
   const heavy=d.body==='heavy',robe=d.body==='robe'||d.body==='coat';
-  tint('Tops',heavy?'#3b3446':clothC,1.35);tint('Bottoms',heavy||robe?'#2e2a36':clothC,1.2);tint('Shoes','#4a3a30',1.4);
-  tint('Hair',HAIR[o.hair],1.2);tint('HairBack',HAIR[o.hair],1.2);
+  // Un personaje propio de VRoid conserva su ropa y pelo de diseño; el genérico se tiñe con los colores de la clase.
+  if(!VRCUSTOM){tint('Tops',heavy?'#3b3446':clothC,1.35);tint('Bottoms',heavy||robe?'#2e2a36':clothC,1.2);tint('Shoes','#4a3a30',1.4)}
+  if(!VRCUSTOM||o.hair!==1){tint('Hair',HAIR[o.hair],1.2);tint('HairBack',HAIR[o.hair],1.2)}
   const sk=new T.Color(SKIN[o.skin]),s0=new T.Color(SKIN[0]);const skr='#'+new T.Color(Math.min(1,sk.r/s0.r),Math.min(1,sk.g/s0.g),Math.min(1,sk.b/s0.b)).getHexString();
   for(const n of['Face','Body','FaceMouth'])tint(n,skr,1);
   const fullHelm=['helm','winged','horned'].includes(d.helm);hairVis(!fullHelm);vrmPose();
@@ -620,8 +694,9 @@ function rebuild(){
   if(VR&&VR.scene.parent)VR.scene.parent.remove(VR.scene);clearGear();
   if(model){root.remove(model);model.traverse(n=>{if(n.isMesh&&n.geometry)n.geometry.dispose()})}
   ticks=[];parts={};
-  if(st.view==='clases'&&st.o.modelo==='anime'&&window.THREE_VRM){if(!VR){model=new T.Group();root.add(model);$('#wsub').textContent='Cargando modelo anime…';loadVRM().then(()=>{panel();rebuild()}).catch(()=>{st.o.modelo='bloques';panel();rebuild()});return}
-    const r=buildVRMHero(st.id,st.o);model=r.g;parts=r.P}
+  if(st.view==='clases'&&st.o.modelo==='anime'&&window.THREE_VRM){const e=VREADY[st.id];
+    if(!e){model=new T.Group();root.add(model);$('#wsub').textContent='Cargando modelo anime…';const want=st.id;loadVRM(want).then(()=>{if(st.id===want){panel();rebuild()}}).catch(()=>{if(st.id===want){st.o.modelo='bloques';panel();rebuild()}});return}
+    useVRM(e);const r=buildVRMHero(st.id,st.o);model=r.g;parts=r.P}
   else if(st.view==='clases'){const r=buildHero(st.id,st.o);model=r.g;parts=r.P}
   else{model=MOBDES[st.mob]();parts={}}
   root.add(model);
@@ -641,7 +716,7 @@ function picker(){
   const p=$('#picker');
   if(st.view==='clases'){p.innerHTML=Object.keys(CL).map(b=>`<div class="fam"><button class="b ${st.id===b?'on':''}" data-id="${b}">${esc(CL[b].n)}</button><div class="br">${
     Object.keys(ADV).filter(k=>ADV[k].base===b).map(k=>`<button data-id="${k}" class="${st.id===k?'on':''}">${esc(ADV[k].n)}${ADV[k].hidden?'<span class="lk">Oculta</span>':''}</button>`).join('')}</div></div>`).join('')}
-  else{const g={pradera:'Praderas',bosque:'Bosque Umbrío',cripta:'Cripta de Varkh'};let h='';for(const k of Object.keys(g)){h+=`<div class="grp">${g[k]}</div>`+Object.keys(MOBS).filter(m=>MOBS[m].hab===k).map(m=>`<button class="mob ${st.mob===m?'on':''}" data-mob="${m}">${esc(MOBS[m].n)}<small style="color:${CARD_TIER[MOBS[m].tier].c}">${CARD_TIER[MOBS[m].tier].n}</small></button>`).join('')}p.innerHTML=h}
+  else{const g={pradera:'Praderas',bosque:'Bosque Umbrío',cripta:'Cripta de Varkh',desierto:'Dunas de Sal-Ámbar',gruta:'Gruta Cristalina',templo:'Templo Sumergido'};let h='';for(const k of Object.keys(g)){h+=`<div class="grp">${g[k]}</div>`+Object.keys(MOBS).filter(m=>MOBS[m].hab===k).map(m=>`<button class="mob ${st.mob===m?'on':''}" data-mob="${m}">${esc(MOBS[m].n)}<small style="color:${CARD_TIER[MOBS[m].tier].c}">${CARD_TIER[MOBS[m].tier].n}</small></button>`).join('')}p.innerHTML=h}
 }
 const sw=(k,arr)=>`<div class="sw">${arr.map((c,i)=>`<button aria-label="${k} ${i+1}" data-k="${k}" data-v="${i}" class="${st.o[k]===i?'on':''}" style="background:${c}"></button>`).join('')}</div>`;
 const chips=(k,obj,cls)=>`<div class="chips">${Object.keys(obj).map(v=>`<button data-k="${k}" data-v="${v}" class="${cls?cls(v):''} ${String(st.o[k])===v?'on':''}">${esc(obj[v].n||obj[v])}</button>`).join('')}</div>`;
@@ -688,10 +763,19 @@ function save(){try{localStorage.setItem('elarion_taller',JSON.stringify(st.o))}
 try{const s=JSON.parse(localStorage.getItem('elarion_taller')||'null');if(s)Object.assign(st.o,s)}catch(e){}
 
 // vistas
+// Mundo, mazmorras, eventos y diarias: se dibujan desde data.js para que agregar contenido sea solo agregar datos.
+function mundo(){const el=$('#mundo');if(!el||el.dataset.ok)return;el.dataset.ok=1;
+  const pal=p=>`<span class="pal">${p.map(c=>`<i style="background:${c}"></i>`).join('')}</span>`;
+  const dias=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  el.innerHTML=`<h3 style="margin-top:28px">Mundo abierto</h3><div class="two">${Object.values(ZONAS).map(z=>`<div class="box"><h3>${esc(z.n)} ${pal(z.pal)}</h3><p><b>Nivel ${z.lv[0]}–${z.lv[1]}.</b> ${esc(z.d)}</p></div>`).join('')}</div>
+  <h3 style="margin-top:28px">Mazmorras</h3><div class="two">${Object.values(MAZMORRAS).map(m=>`<div class="box"><h3>${esc(m.n)} ${pal(m.pal)}</h3><p><b>Nivel ${m.lv} · ${m.jug[0]===m.jug[1]?m.jug[0]:m.jug[0]+'–'+m.jug[1]} jugadores · ${m.entradas} entradas con botín por semana.</b> Jefe: ${esc(MOBS[m.jefe].n)}. ${esc(m.d)}</p><p class="mut">Dificultades: ${m.dif.join(', ')}.</p></div>`).join('')}</div>
+  <h3 style="margin-top:28px">Eventos programados</h3><div class="two">${EVENTOS.map(e=>`<div class="box"><h3>${esc(e.n)}</h3><p><b>${e.temporada?esc(e.temporada):(e.dias.length===7?'Todos los días':e.dias.map(d=>dias[d]).join(', '))+' · '+e.hora.join(' y ')+' · '+e.dur+' min'}.</b> ${esc(e.d)}</p></div>`).join('')}</div>
+  <div class="two"><div class="box"><h3>Diarias (se reinician a las 05:00)</h3><ul>${DIARIAS.map(d=>`<li><b>${esc(d.n)}:</b> ${esc(d.d)} <span class="mut">→ ${esc(d.premio)}</span></li>`).join('')}<li>Completar todas: cofre diario.</li></ul></div>
+  <div class="box"><h3>Semanales</h3><ul>${SEMANALES.map(d=>`<li><b>${esc(d.n)}:</b> ${esc(d.d)} <span class="mut">→ ${esc(d.premio)}</span></li>`).join('')}</ul></div></div>`}
 function setView(v){st.view=v==='monstruos'?'mob':v==='clases'?'clases':st.view;
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   const three=v==='clases'||v==='monstruos';$('#v3').hidden=!three;$('#vcartas').hidden=v!=='cartas';$('#vreglas').hidden=v!=='reglas';
-  running=three;if(three){st.view=v==='clases'?'clases':'mob';refresh()}if(v==='cartas')cards();
+  running=three;if(three){st.view=v==='clases'?'clases':'mob';refresh()}if(v==='cartas')cards();if(v==='reglas')mundo();
   if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v)}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)});
 
@@ -736,8 +820,12 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
       let ax=-.35;if(atkT>=0){atkT+=dt*2.6;const k=Math.sin(Math.min(1,atkT)*Math.PI);ax=-.35-k*1.9;b.rotation.y=-k*.35;if(atkT>=1){atkT=-1;b.rotation.y=0}}
       if(parts.arm1)parts.arm1.rotation.x=ax+Math.sin(time*2.2+1)*.04}
     else if(model&&atkT>=0){atkT+=dt*2.4;const k=Math.sin(Math.min(1,atkT)*Math.PI);model.position.z=k*.6;model.rotation.x=k*.12;if(atkT>=1){atkT=-1;model.position.z=0;model.rotation.x=0}}
-    R.render(scene,cam)}
+    R.render(scene,cam);quality(dt)}
   requestAnimationFrame(loop)}
+// Fluidez: si el equipo no sostiene ~45 fps, baja la resolución por pasos (nunca sube de 2x ni baja de 0.75x).
+let qAcc=0,qN=0,qPR=R.getPixelRatio();
+function quality(dt){if(document.hidden)return;qAcc+=dt;qN++;if(qN<90)return;const avg=qAcc/qN;qAcc=0;qN=0;
+  if(avg>1/45&&qPR>.75){qPR=Math.max(.75,qPR-.25);R.setPixelRatio(qPR);if(qPR<=1)R.shadowMap.type=T.PCFShadowMap;fit()}}
 
 addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(['clases','monstruos','cartas','reglas'].includes(v))setView(v)});
 const h0=location.hash.slice(1);setView(['clases','monstruos','cartas','reglas'].includes(h0)?h0:'clases');
