@@ -169,7 +169,9 @@ function marcaIni(s = 32) { return D.org.logo ? `<img class="logo" src="${esc(D.
 function asesorHtml() {
   const con = D.contacto; if (!con) return ''
   const emp = D.quien === 'empresa', wa = waLink(con.fono, `Hola${!emp ? ' ' + con.nombre.split(' ')[0] : ''}, vi el catálogo de ${D.org.nombre} y quiero hacer una consulta.`)
-  return `<section class="asesor"><div class="wrap"><span class="av">${emp ? marcaIni(44) : con.foto ? `<img src="${esc(con.foto)}" alt="" loading="eager">` : esc(iniciales(con.nombre))}</span>
+  const nom = emp ? D.org.nombre : con.nombre
+  // nombre largo (por ejemplo, el de la empresa): los botones bajan a su propia fila para que el nombre se lea entero
+  return `<section class="asesor"><div class="wrap${nom.length > 16 ? ' largo' : ''}"><span class="av">${emp ? marcaIni(44) : con.foto ? `<img src="${esc(con.foto)}" alt="" loading="eager">` : esc(iniciales(con.nombre))}</span>
     <div class="as-t"><small>${emp ? 'Atención directa' : 'Te atiende'}</small><b>${esc(emp ? D.org.nombre : con.nombre)}</b></div>
     <div class="as-b">${wa ? `<a class="btn acc" href="${wa}" target="_blank" rel="noopener">${ico('wa', 18)}WhatsApp</a>` : ''}<a class="ib s" href="${telLink(con.fono)}" aria-label="Llamar a ${esc(emp ? D.org.nombre : con.nombre)}">${ico('tel', 18)}</a></div></div></section>`
 }
