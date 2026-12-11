@@ -1,0 +1,1372 @@
+{
+ "fps": 60,
+ "ov": 10,
+ "camara": 3.6,
+ "scenes": [
+  {
+   "id": "hook",
+   "segs": [
+    {
+     "tipo": "hook",
+     "dur": 5.5,
+     "start": 0
+    }
+   ],
+   "start": 0,
+   "dur": 5.5
+  },
+  {
+   "id": "inicio",
+   "segs": [
+    {
+     "tipo": "phone",
+     "k": "Para tu negocio",
+     "t1": "Todo tu negocio,",
+     "t2": "en una sola app.",
+     "sub": "Elige tu negocio y entra a tu panel del mes.",
+     "steps": [
+      {
+       "src": "cap4/inicio-00",
+       "d": 1.1,
+       "tap": [
+        195,
+        338
+       ],
+       "cap": "Elige tu negocio",
+       "at": 0
+      },
+      {
+       "src": "cap4/inicio-01",
+       "d": 1.6,
+       "cap": "Tu panel del mes",
+       "at": 1.1
+      },
+      {
+       "src": "cap2/panel-l",
+       "h": 6300,
+       "scroll": [
+        0.25,
+        0.8,
+        0,
+        0.62
+       ],
+       "pie": 100,
+       "d": 4.6,
+       "cap": "Utilidad, meta y pendientes del día",
+       "at": 2.7
+      }
+     ],
+     "dur": 7.65,
+     "start": 0
+    }
+   ],
+   "start": 5.333,
+   "dur": 7.65
+  },
+  {
+   "id": "alta",
+   "segs": [
+    {
+     "tipo": "phone",
+     "k": "01 · Stock",
+     "t1": "Ingresa un auto",
+     "t2": "en segundos.",
+     "sub": "Desde el celular, con fotos sacadas ahí mismo.",
+     "steps": [
+      {
+       "src": "cap4/alta-00",
+       "d": 1.04,
+       "tap": [
+        125,
+        797
+       ],
+       "cap": "Ve a tu stock",
+       "at": 0
+      },
+      {
+       "src": "cap4/alta-01",
+       "d": 1.04,
+       "tap": [
+        261,
+        32
+       ],
+       "cap": "Toca + para ingresar un auto",
+       "at": 1.04
+      },
+      {
+       "src": "cap4/alta-02",
+       "d": 4.45,
+       "tap": [
+        63,
+        191
+       ],
+       "cap": "Toca Fotos",
+       "camara": true,
+       "at": 2.08,
+       "cam": [
+        0.85,
+        4.35
+       ]
+      },
+      {
+       "src": "cap4/alta-03",
+       "d": 1.14,
+       "cap": "3 fotos listas",
+       "at": 6.53
+      },
+      {
+       "src": "cap4/alta-04",
+       "d": 1.04,
+       "tap": [
+        333,
+        335
+       ],
+       "cap": "Elige la marca",
+       "at": 7.67
+      },
+      {
+       "src": "cap4/alta-05",
+       "d": 0.52,
+       "at": 8.71
+      },
+      {
+       "src": "cap4/alta-06",
+       "d": 0.52,
+       "at": 9.23
+      },
+      {
+       "src": "cap4/alta-07",
+       "d": 1.04,
+       "tap": [
+        313,
+        465
+       ],
+       "cap": "El modelo con un toque",
+       "at": 9.75
+      },
+      {
+       "src": "cap4/alta-08",
+       "d": 1.04,
+       "tap": [
+        195,
+        541
+       ],
+       "cap": "Y el año",
+       "at": 10.79
+      },
+      {
+       "src": "cap4/alta-09",
+       "d": 1.04,
+       "tap": [
+        106,
+        625
+       ],
+       "cap": "Patente",
+       "at": 11.83
+      },
+      {
+       "src": "cap4/alta-10",
+       "d": 0.52,
+       "at": 12.87
+      },
+      {
+       "src": "cap4/alta-11",
+       "d": 0.52,
+       "at": 13.39
+      },
+      {
+       "src": "cap4/alta-12",
+       "d": 1.04,
+       "tap": [
+        285,
+        625
+       ],
+       "cap": "Kilometraje",
+       "at": 13.91
+      },
+      {
+       "src": "cap4/alta-13",
+       "d": 0.52,
+       "at": 14.95
+      },
+      {
+       "src": "cap4/alta-14",
+       "d": 0.52,
+       "at": 15.47
+      },
+      {
+       "src": "cap4/alta-15",
+       "d": 1.04,
+       "tap": [
+        106,
+        708
+       ],
+       "cap": "Precio de venta",
+       "at": 15.99
+      },
+      {
+       "src": "cap4/alta-16",
+       "d": 0.52,
+       "at": 17.03
+      },
+      {
+       "src": "cap4/alta-17",
+       "d": 0.52,
+       "at": 17.55
+      },
+      {
+       "src": "cap4/alta-18",
+       "d": 1.04,
+       "tap": [
+        285,
+        708
+       ],
+       "cap": "Lo que pagaste por él",
+       "at": 18.07
+      },
+      {
+       "src": "cap4/alta-19",
+       "d": 0.52,
+       "at": 19.11
+      },
+      {
+       "src": "cap4/alta-20",
+       "d": 0.52,
+       "at": 19.63
+      },
+      {
+       "src": "cap4/alta-21",
+       "d": 1.04,
+       "tap": [
+        195,
+        795
+       ],
+       "cap": "Guarda",
+       "at": 20.15
+      },
+      {
+       "src": "cap4/alta-22",
+       "d": 1.9,
+       "cap": "¡Listo! Ya está en tu stock",
+       "at": 21.19
+      }
+     ],
+     "dur": 23.44,
+     "start": 0
+    }
+   ],
+   "start": 12.817,
+   "dur": 23.44
+  },
+  {
+   "id": "mercado",
+   "segs": [
+    {
+     "tipo": "phone",
+     "k": "02 · Mercado",
+     "t1": "¿Tu precio está",
+     "t2": "bien puesto?",
+     "sub": "Busca autos parecidos en Chileautos y anota sus precios.",
+     "steps": [
+      {
+       "src": "cap4/mercado-00",
+       "d": 1.1,
+       "tap": [
+        195,
+        453
+       ],
+       "cap": "Abre el estudio de mercado",
+       "at": 0
+      },
+      {
+       "src": "cap4/mercado-01",
+       "d": 1.0,
+       "tap": [
+        95,
+        186
+       ],
+       "cap": "Toca Chileautos",
+       "at": 1.1
+      },
+      {
+       "web": "ca-top",
+       "d": 1.5,
+       "cap": "Se abre la búsqueda en Chileautos",
+       "at": 2.1
+      },
+      {
+       "web": "ca-1",
+       "d": 1.7,
+       "cap": "Mira el precio de un aviso parecido",
+       "box": [
+        199,
+        219,
+        132,
+        39
+       ],
+       "at": 3.6
+      },
+      {
+       "src": "cap4/mercado-05",
+       "d": 1.1,
+       "tap": [
+        278,
+        466
+       ],
+       "cap": "Anota el precio",
+       "at": 5.3
+      },
+      {
+       "src": "cap4/mercado-06",
+       "d": 0.5,
+       "at": 6.4
+      },
+      {
+       "src": "cap4/mercado-07",
+       "d": 0.5,
+       "at": 6.9
+      },
+      {
+       "src": "cap4/mercado-08",
+       "d": 0.9,
+       "cap": "Año y kilometraje",
+       "at": 7.4
+      },
+      {
+       "src": "cap4/mercado-09",
+       "d": 1.1,
+       "tap": [
+        195,
+        663
+       ],
+       "cap": "Agrega el aviso",
+       "at": 8.3
+      },
+      {
+       "web": "ca-2",
+       "d": 1.7,
+       "cap": "Mira el precio de un aviso parecido",
+       "box": [
+        199,
+        183,
+        131,
+        39
+       ],
+       "at": 9.4
+      },
+      {
+       "src": "cap4/mercado-13",
+       "d": 0.77,
+       "tap": [
+        278,
+        490
+       ],
+       "cap": "Anota el precio",
+       "at": 11.1
+      },
+      {
+       "src": "cap4/mercado-14",
+       "d": 0.35,
+       "at": 11.87
+      },
+      {
+       "src": "cap4/mercado-15",
+       "d": 0.35,
+       "at": 12.22
+      },
+      {
+       "src": "cap4/mercado-16",
+       "d": 0.63,
+       "cap": "Año y kilometraje",
+       "at": 12.57
+      },
+      {
+       "src": "cap4/mercado-17",
+       "d": 0.77,
+       "tap": [
+        195,
+        687
+       ],
+       "cap": "Agrega el aviso",
+       "at": 13.2
+      },
+      {
+       "web": "ca-3",
+       "d": 1.19,
+       "cap": "Mira el precio de un aviso parecido",
+       "box": [
+        199,
+        183,
+        135,
+        39
+       ],
+       "at": 13.97
+      },
+      {
+       "src": "cap4/mercado-21",
+       "d": 0.77,
+       "tap": [
+        278,
+        549
+       ],
+       "cap": "Anota el precio",
+       "at": 15.16
+      },
+      {
+       "src": "cap4/mercado-22",
+       "d": 0.35,
+       "at": 15.93
+      },
+      {
+       "src": "cap4/mercado-23",
+       "d": 0.35,
+       "at": 16.28
+      },
+      {
+       "src": "cap4/mercado-24",
+       "d": 0.63,
+       "cap": "Año y kilometraje",
+       "at": 16.63
+      },
+      {
+       "src": "cap4/mercado-25",
+       "d": 0.77,
+       "tap": [
+        195,
+        746
+       ],
+       "cap": "Agrega el aviso",
+       "at": 17.26
+      },
+      {
+       "src": "cap4/mercado-26",
+       "d": 1.4,
+       "box": [
+        29,
+        739,
+        332,
+        64
+       ],
+       "cap": "Te dice el precio de mercado",
+       "at": 18.03
+      },
+      {
+       "src": "cap4/mercado-27",
+       "d": 0.77,
+       "tap": [
+        195,
+        771
+       ],
+       "cap": "Úsalo como referencia",
+       "at": 19.43
+      },
+      {
+       "src": "cap4/mercado-28",
+       "d": 1.26,
+       "cap": "Tu auto ya compara con el mercado",
+       "at": 20.2
+      }
+     ],
+     "dur": 21.81,
+     "start": 0
+    }
+   ],
+   "start": 36.09,
+   "dur": 21.81
+  },
+  {
+   "id": "crm",
+   "segs": [
+    {
+     "tipo": "phone",
+     "k": "03 · Clientes",
+     "t1": "Ningún cliente",
+     "t2": "se te escapa.",
+     "sub": "Consultas, etapas, WhatsApp y recordatorios.",
+     "steps": [
+      {
+       "src": "cap4/crm-00",
+       "d": 0.94,
+       "tap": [
+        332,
+        607
+       ],
+       "cap": "Abre tus clientes",
+       "at": 0
+      },
+      {
+       "src": "cap4/crm-01",
+       "d": 0.94,
+       "tap": [
+        195,
+        401
+       ],
+       "cap": "Cada consulta con su etapa",
+       "at": 0.94
+      },
+      {
+       "src": "cap4/crm-02",
+       "d": 1.36,
+       "box": [
+        194,
+        146,
+        184,
+        64
+       ],
+       "cap": "Escríbele por WhatsApp en un toque",
+       "at": 1.88
+      },
+      {
+       "src": "cap4/crm-03",
+       "d": 0.94,
+       "tap": [
+        131,
+        400
+       ],
+       "cap": "Avanza la etapa",
+       "at": 3.24
+      },
+      {
+       "src": "cap4/crm-04",
+       "d": 0.85,
+       "at": 4.18
+      },
+      {
+       "src": "cap4/crm-05",
+       "d": 0.94,
+       "tap": [
+        59,
+        32
+       ],
+       "at": 5.03
+      },
+      {
+       "src": "cap4/crm-06",
+       "d": 0.94,
+       "tap": [
+        195,
+        723
+       ],
+       "cap": "Registra una consulta nueva",
+       "at": 5.97
+      },
+      {
+       "src": "cap4/crm-07",
+       "d": 0.94,
+       "tap": [
+        195,
+        190
+       ],
+       "cap": "Nombre del cliente",
+       "at": 6.91
+      },
+      {
+       "src": "cap4/crm-08",
+       "d": 0.47,
+       "at": 7.85
+      },
+      {
+       "src": "cap4/crm-09",
+       "d": 0.47,
+       "at": 8.32
+      },
+      {
+       "src": "cap4/crm-10",
+       "d": 0.94,
+       "tap": [
+        195,
+        278
+       ],
+       "cap": "Su teléfono",
+       "at": 8.79
+      },
+      {
+       "src": "cap4/crm-11",
+       "d": 0.47,
+       "at": 9.73
+      },
+      {
+       "src": "cap4/crm-12",
+       "d": 0.47,
+       "at": 10.2
+      },
+      {
+       "src": "cap4/crm-13",
+       "d": 0.94,
+       "tap": [
+        174,
+        443
+       ],
+       "cap": "¿Por dónde llegó?",
+       "at": 10.67
+      },
+      {
+       "src": "cap4/crm-14",
+       "d": 0.94,
+       "tap": [
+        195,
+        689
+       ],
+       "cap": "Guarda",
+       "at": 11.61
+      },
+      {
+       "src": "cap4/crm-15",
+       "d": 1.19,
+       "cap": "Queda en tu lista",
+       "at": 12.55
+      },
+      {
+       "src": "cap4/crm-16",
+       "d": 0.94,
+       "tap": [
+        303,
+        88
+       ],
+       "cap": "Recordatorios",
+       "at": 13.74
+      },
+      {
+       "src": "cap4/crm-17",
+       "d": 0.94,
+       "tap": [
+        195,
+        675
+       ],
+       "cap": "Crea un recordatorio",
+       "at": 14.68
+      },
+      {
+       "src": "cap4/crm-18",
+       "d": 0.94,
+       "tap": [
+        183,
+        206
+       ],
+       "cap": "¿Qué quieres recordar?",
+       "at": 15.62
+      },
+      {
+       "src": "cap4/crm-19",
+       "d": 0.94,
+       "tap": [
+        273,
+        502
+       ],
+       "cap": "¿Cuándo?",
+       "at": 16.56
+      },
+      {
+       "src": "cap4/crm-20",
+       "d": 0.94,
+       "tap": [
+        195,
+        677
+       ],
+       "cap": "Te avisa en tu celular a la hora",
+       "at": 17.5
+      },
+      {
+       "src": "cap4/crm-21",
+       "d": 1.19,
+       "at": 18.44
+      }
+     ],
+     "dur": 19.98,
+     "start": 0
+    }
+   ],
+   "start": 57.733,
+   "dur": 19.98
+  },
+  {
+   "id": "pub",
+   "segs": [
+    {
+     "tipo": "phone",
+     "k": "04 · Publicaciones",
+     "t1": "Posts para Instagram",
+     "t2": "en un toque.",
+     "sub": "Elige el diseño y la app arma la imagen con tu logo y tus datos.",
+     "steps": [
+      {
+       "src": "cap4/pub-00",
+       "d": 1.04,
+       "tap": [
+        195,
+        654
+       ],
+       "cap": "Crea la publicación",
+       "at": 0
+      },
+      {
+       "src": "cap4/pub-01",
+       "d": 1.04,
+       "tap": [
+        172,
+        422
+       ],
+       "cap": "Elige un diseño",
+       "at": 1.04
+      },
+      {
+       "src": "cap4/pub-02",
+       "d": 1.04,
+       "tap": [
+        278,
+        422
+       ],
+       "at": 2.08
+      },
+      {
+       "src": "cap4/pub-03",
+       "d": 1.04,
+       "tap": [
+        298,
+        422
+       ],
+       "cap": "Cambia el color",
+       "at": 3.12
+      },
+      {
+       "src": "cap4/pub-04",
+       "d": 1.23,
+       "cap": "Con tus colores",
+       "at": 4.16
+      },
+      {
+       "src": "cap4/pub-05",
+       "d": 1.04,
+       "tap": [
+        127,
+        509
+       ],
+       "cap": "Formato historia",
+       "at": 5.39
+      },
+      {
+       "src": "cap4/pub-06",
+       "d": 1.04,
+       "tap": [
+        54,
+        656
+       ],
+       "at": 6.43
+      },
+      {
+       "src": "cap4/pub-07",
+       "d": 1.52,
+       "box": [
+        194,
+        707,
+        184,
+        64
+       ],
+       "cap": "Envíala o descárgala",
+       "at": 7.47
+      }
+     ],
+     "dur": 9.34,
+     "start": 0
+    },
+    {
+     "tipo": "ig",
+     "k": "04 · Publicaciones",
+     "t1": "Tu Instagram,",
+     "t2": "siempre al día.",
+     "cap": "Listas para compartir o descargar",
+     "dur": 4.6,
+     "start": 9.34
+    },
+    {
+     "tipo": "stories",
+     "k": "04 · Publicaciones",
+     "t1": "Y también",
+     "t2": "historias.",
+     "sub": "Con el formato justo para estados de WhatsApp e Instagram.",
+     "cap": "Muestra u oculta tu logo cuando quieras",
+     "dur": 4.2,
+     "start": 13.94
+    }
+   ],
+   "start": 77.547,
+   "dur": 18.14
+  },
+  {
+   "id": "letreros",
+   "segs": [
+    {
+     "tipo": "phone",
+     "k": "05 · Letreros",
+     "t1": "Letreros para el",
+     "t2": "vidrio, con QR.",
+     "sub": "Hoja con QR o letrero para pegar en el auto.",
+     "steps": [
+      {
+       "src": "cap4/letrero-00",
+       "d": 1.1,
+       "tap": [
+        211,
+        540
+       ],
+       "cap": "Hoja con QR",
+       "at": 0
+      },
+      {
+       "src": "cap4/letrero-01",
+       "d": 1.1,
+       "tap": [
+        311,
+        594
+       ],
+       "cap": "O letrero para el vidrio",
+       "at": 1.1
+      },
+      {
+       "src": "cap4/letrero-02",
+       "d": 1.4,
+       "box": [
+        12,
+        772,
+        184,
+        64
+       ],
+       "cap": "Descárgalo e imprímelo",
+       "at": 2.2
+      }
+     ],
+     "dur": 3.95,
+     "start": 0
+    },
+    {
+     "tipo": "sign",
+     "k": "05 · Letreros",
+     "t1": "Pégalo en",
+     "t2": "el auto.",
+     "cap": "Se imprime en una hoja carta",
+     "dur": 3.8,
+     "start": 3.95
+    },
+    {
+     "tipo": "phone",
+     "k": "05 · Letreros",
+     "t1": "Escanean el QR",
+     "t2": "y ven todo el auto.",
+     "sub": "Se abre la página del auto, sin instalar nada.",
+     "scan": true,
+     "steps": [
+      {
+       "src": "cap3/qr-ficha-l",
+       "h": 6600,
+       "scroll": [
+        0.25,
+        0.9,
+        0,
+        0.55
+       ],
+       "d": 4.8,
+       "cap": "Fotos, ficha y WhatsApp del vendedor",
+       "at": 0
+      }
+     ],
+     "dur": 5.15,
+     "start": 7.75
+    }
+   ],
+   "start": 95.52,
+   "dur": 12.9
+  },
+  {
+   "id": "catalogo",
+   "segs": [
+    {
+     "tipo": "phone",
+     "k": "06 · Catálogo",
+     "t1": "Cada vendedor,",
+     "t2": "su propia página.",
+     "sub": "Su catálogo en línea con todos los autos publicados.",
+     "steps": [
+      {
+       "src": "cap4/catalogo-00",
+       "d": 1.1,
+       "tap": [
+        195,
+        271
+       ],
+       "cap": "Marcela abre su catálogo",
+       "at": 0
+      },
+      {
+       "src": "cap4/catalogo-01",
+       "d": 2.0,
+       "box": [
+        12,
+        699,
+        366,
+        89
+       ],
+       "cap": "Su enlace muestra su nombre y su WhatsApp",
+       "at": 1.1
+      },
+      {
+       "src": "cap4/catalogo-02",
+       "d": 1.2,
+       "box": [
+        75,
+        772,
+        303,
+        64
+       ],
+       "cap": "Lo comparte por WhatsApp",
+       "at": 3.1
+      }
+     ],
+     "dur": 4.65,
+     "start": 0
+    },
+    {
+     "tipo": "compare",
+     "k": "06 · Catálogo",
+     "t1": "Cada enlace muestra",
+     "t2": "sus propios datos.",
+     "sub": "Comparte un vendedor: sale él. Comparte la empresa: sale la empresa.",
+     "izq": {
+      "label": "Enlace de Marcela",
+      "src": "cap3/cat-vend",
+      "box": [
+       14,
+       450,
+       362,
+       99
+      ]
+     },
+     "der": {
+      "label": "Enlace de la empresa",
+      "src": "cap3/cat-emp",
+      "box": [
+       14,
+       450,
+       362,
+       142
+      ]
+     },
+     "caps": [
+      [
+       "Marcela: su nombre y su WhatsApp",
+       1.0
+      ],
+      [
+       "Empresa: los datos de la empresa",
+       3.6
+      ],
+      [
+       "Las consultas le llegan a quien compartió",
+       6.2
+      ]
+     ],
+     "dur": 9.0,
+     "start": 4.65
+    }
+   ],
+   "start": 108.253,
+   "dur": 13.65
+  },
+  {
+   "id": "prop",
+   "segs": [
+    {
+     "tipo": "phone",
+     "k": "07 · Cotizaciones",
+     "t1": "Cotiza y cierra",
+     "t2": "con crédito.",
+     "sub": "Precio, pie y cuotas con tu logo, lista para enviar.",
+     "steps": [
+      {
+       "src": "cap4/prop-00",
+       "d": 0.99,
+       "tap": [
+        195,
+        749
+       ],
+       "cap": "Prepara una cotización",
+       "at": 0
+      },
+      {
+       "src": "cap4/prop-01",
+       "d": 0.99,
+       "tap": [
+        195,
+        453
+       ],
+       "cap": "Para quién es",
+       "at": 0.99
+      },
+      {
+       "src": "cap4/prop-02",
+       "d": 0.5,
+       "at": 1.98
+      },
+      {
+       "src": "cap4/prop-03",
+       "d": 0.5,
+       "at": 2.48
+      },
+      {
+       "src": "cap2/prop-l",
+       "h": 7800,
+       "scroll": [
+        0.2,
+        0.85,
+        0,
+        0.64
+       ],
+       "pie": 92,
+       "d": 4.2,
+       "cap": "Pie, crédito y cuota, todo calculado",
+       "at": 2.98
+      },
+      {
+       "src": "cap4/prop-05",
+       "d": 1.26,
+       "box": [
+        194,
+        772,
+        184,
+        64
+       ],
+       "cap": "Se envía por WhatsApp",
+       "at": 7.18
+      }
+     ],
+     "dur": 8.79,
+     "start": 0
+    }
+   ],
+   "start": 121.737,
+   "dur": 8.79
+  },
+  {
+   "id": "venta",
+   "segs": [
+    {
+     "tipo": "phone",
+     "k": "08 · Ventas",
+     "t1": "Registra la venta,",
+     "t2": "la comisión sale sola.",
+     "sub": "Medios de pago, auto en parte de pago y comprobantes.",
+     "steps": [
+      {
+       "src": "cap4/venta-00",
+       "d": 1.1,
+       "tap": [
+        229,
+        804
+       ],
+       "cap": "Registra la venta",
+       "at": 0
+      },
+      {
+       "src": "cap4/venta-01",
+       "d": 1.6,
+       "box": [
+        15,
+        407,
+        181,
+        79
+       ],
+       "cap": "La comisión se calcula sola",
+       "at": 1.1
+      },
+      {
+       "src": "cap4/venta-02",
+       "d": 1.4,
+       "box": [
+        15,
+        764,
+        360,
+        64
+       ],
+       "cap": "Guárdala y queda en tu caja",
+       "at": 2.7
+      }
+     ],
+     "dur": 4.45,
+     "start": 0
+    }
+   ],
+   "start": 130.36,
+   "dur": 4.45
+  },
+  {
+   "id": "caja",
+   "segs": [
+    {
+     "tipo": "phone",
+     "k": "09 · Caja",
+     "t1": "El cierre de mes,",
+     "t2": "hecho solo.",
+     "sub": "Lo que entró, lo que salió y lo que ganaste.",
+     "steps": [
+      {
+       "src": "cap4/caja-00",
+       "d": 0.99,
+       "tap": [
+        265,
+        797
+       ],
+       "cap": "Tu caja del mes",
+       "at": 0
+      },
+      {
+       "src": "cap4/caja-01",
+       "d": 1.35,
+       "cap": "Lo que entró por cada medio de pago",
+       "at": 0.99
+      },
+      {
+       "src": "cap4/caja-02",
+       "d": 1.08,
+       "box": [
+        12,
+        541,
+        366,
+        97
+       ],
+       "cap": "Cierre del mes",
+       "at": 2.34
+      },
+      {
+       "src": "cap4/caja-03",
+       "d": 0.99,
+       "tap": [
+        195,
+        589
+       ],
+       "at": 3.42
+      },
+      {
+       "src": "cap4/caja-04",
+       "d": 1.44,
+       "cap": "Utilidad, caja y stock en una hoja",
+       "at": 4.41
+      },
+      {
+       "src": "cap4/caja-05",
+       "d": 1.44,
+       "box": [
+        12,
+        772,
+        366,
+        64
+       ],
+       "cap": "Envíalo en PDF a tu contador",
+       "at": 5.85
+      }
+     ],
+     "dur": 7.64,
+     "start": 0
+    }
+   ],
+   "start": 134.643,
+   "dur": 7.64
+  },
+  {
+   "id": "equipo",
+   "segs": [
+    {
+     "tipo": "phone",
+     "k": "10 · Equipo",
+     "t1": "Tus vendedores,",
+     "t2": "bajo control.",
+     "sub": "Metas, cierres y comisiones. Cada uno ve solo lo suyo.",
+     "steps": [
+      {
+       "src": "cap4/equipo-00",
+       "d": 1.1,
+       "tap": [
+        335,
+        797
+       ],
+       "cap": "Tu equipo",
+       "at": 0
+      },
+      {
+       "src": "cap4/equipo-01",
+       "d": 1.1,
+       "tap": [
+        195,
+        398
+       ],
+       "cap": "Comisión y meta de cada vendedor",
+       "at": 1.1
+      },
+      {
+       "src": "cap4/equipo-02",
+       "d": 1.6,
+       "at": 2.2
+      }
+     ],
+     "dur": 4.15,
+     "start": 0
+    }
+   ],
+   "start": 142.117,
+   "dur": 4.15
+  },
+  {
+   "id": "alertas",
+   "segs": [
+    {
+     "tipo": "phone",
+     "k": "11 · Alertas",
+     "t1": "Te avisa antes",
+     "t2": "de que se te pase.",
+     "sub": "Permisos, revisiones, SOAP y clientes esperando.",
+     "steps": [
+      {
+       "src": "cap4/alertas-00",
+       "d": 1.1,
+       "tap": [
+        307,
+        32
+       ],
+       "cap": "Tus alertas",
+       "at": 0
+      },
+      {
+       "src": "cap4/alertas-01",
+       "d": 2.0,
+       "cap": "Papeles, autos con muchos días y clientes esperando",
+       "at": 1.1
+      }
+     ],
+     "dur": 3.45,
+     "start": 0
+    }
+   ],
+   "start": 146.1,
+   "dur": 3.45
+  },
+  {
+   "id": "mundos2",
+   "segs": [
+    {
+     "tipo": "phone",
+     "k": "Y además",
+     "t1": "También para",
+     "t2": "corredoras y tiendas.",
+     "sub": "El mismo orden para propiedades y comercios.",
+     "steps": [
+      {
+       "src": "cap2/mundo-prop",
+       "d": 2.3,
+       "cap": "Propiedades: cartera, visitas y honorarios",
+       "at": 0
+      },
+      {
+       "src": "cap2/mundo-tienda",
+       "d": 2.3,
+       "cap": "Tienda: inventario, reposición y caja",
+       "at": 2.3
+      }
+     ],
+     "dur": 4.95,
+     "start": 0
+    }
+   ],
+   "start": 149.383,
+   "dur": 4.95
+  },
+  {
+   "id": "cta",
+   "segs": [
+    {
+     "tipo": "cta",
+     "dur": 6.5,
+     "start": 0
+    }
+   ],
+   "start": 154.167,
+   "dur": 6.5
+  }
+ ],
+ "events": {
+  "taps": [
+   6.183,
+   13.607,
+   14.647,
+   15.497,
+   21.277,
+   23.357,
+   24.397,
+   25.437,
+   27.517,
+   29.597,
+   31.677,
+   33.757,
+   36.94,
+   37.94,
+   42.24,
+   45.24,
+   47.71,
+   49.81,
+   51.77,
+   53.87,
+   56.04,
+   58.423,
+   59.363,
+   61.663,
+   63.453,
+   64.393,
+   65.333,
+   67.213,
+   69.093,
+   70.033,
+   72.163,
+   73.103,
+   74.043,
+   74.983,
+   75.923,
+   78.337,
+   79.377,
+   80.417,
+   81.457,
+   83.727,
+   84.767,
+   96.37,
+   97.47,
+   109.103,
+   122.477,
+   123.467,
+   131.21,
+   135.383,
+   138.803,
+   142.967,
+   144.067,
+   146.95
+  ],
+  "shutters": [
+   16.647,
+   17.447,
+   18.247
+  ],
+  "cuts": [
+   0,
+   5.333,
+   12.817,
+   36.09,
+   57.733,
+   77.547,
+   95.52,
+   108.253,
+   121.737,
+   130.36,
+   134.643,
+   142.117,
+   146.1,
+   149.383,
+   154.167
+  ],
+  "total": 160.667
+ }
+}

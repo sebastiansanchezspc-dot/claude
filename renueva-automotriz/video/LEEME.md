@@ -16,3 +16,12 @@
 - `src/Video3.jsx`: teléfono completo a la vista, cámara que lleva el toque al centro, un aviso por escena sin parpadeo, escena de cámara al ingresar el auto y catálogo por vendedor.
 - `capturas/cap3.cjs`: páginas públicas (catálogo por vendedor o empresa y página del QR) con un backend simulado.
 - `capturas/qa_flicker.py`: revisión automática de parpadeos y saltos antes de entregar.
+
+## Versión 4 (actual)
+
+- `capturas/cap4.cjs`: graba cada flujo con clics reales de Playwright sobre la app de prueba. Antes de cada clic guarda la captura y el recuadro exacto del botón (con verificación de que el botón esté visible y sea el que recibe el clic), así el toque del video cae justo donde corresponde. `SOLO=<flujo>` regraba un solo flujo.
+- `capturas/chileautos.cjs`: captura la búsqueda real en Chileautos (móvil, sin publicidad) y elige 3 avisos parecidos, midiendo dónde está cada precio.
+- `capturas/build_plan.py`: arma `src/plan4.json` (escenas, pasos, tiempos y eventos de sonido).
+- `capturas/gen_audio4.py`: música y efectos sincronizados con los eventos del plan.
+- `capturas/qa_taps.py` y `capturas/qa_flicker.py`: revisión de toques/recuadros y detección de parpadeos.
+- `src/Video4.jsx`: composición `gestix4` (1080×1920, 60 fps).
