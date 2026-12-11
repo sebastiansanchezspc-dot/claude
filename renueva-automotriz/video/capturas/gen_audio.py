@@ -115,9 +115,19 @@ for i, s in enumerate(plan['scenes']):
     if i: whoosh(starts[i])
     for st in s.get('steps', []):
         if 'tap' in st: toque(starts[i] + st['at'] - 0.22)
+def obturador(t):
+    L = int(0.12 * SR); tt = np.arange(L) / SR
+    add(sfx, (hp(rng.standard_normal(L), 1500) * np.exp(-tt * 45) + np.sin(2 * np.pi * 900 * tt) * np.exp(-tt * 120)), t, 0.3)
+    add(sfx, hp(rng.standard_normal(L), 2500) * np.exp(-tt * 70), t + 0.07, 0.18)
 ids = [s['id'] for s in plan['scenes']]
-for rel in (1.6, 3.0): toque(starts[ids.index('pub')] + rel - 0.22)
-toque(starts[ids.index('letreros')] + 1.5 - 0.22)
+for i, s in enumerate(plan['scenes']):
+    c = s.get('camara')
+    if c:
+        toque(starts[i] + c['from'] - 0.27)
+        for t in c['shots']: obturador(starts[i] + t)
+for rel in (1.85, 3.25): toque(starts[ids.index('pub')] + rel - 0.23)
+toque(starts[ids.index('letreros')] + 1.8 - 0.23)
+toque(starts[ids.index('catalogo')] + 1.45 - 0.23)
 
 mix = pad + bass + arp + kick + clap + hat + fx
 mix = lp(hp(mix, 30), 16000)

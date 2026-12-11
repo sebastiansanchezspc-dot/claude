@@ -1,73 +1,540 @@
 {
-  "fps": 60,
-  "ov": 10,
-  "scenes": [
-    { "id": "hook", "dur": 5.5 },
-    { "id": "mundos", "dur": 4.5, "k": "Para tu negocio", "t1": "Todo tu negocio,", "t2": "en una sola app.", "sub": "Autos, propiedades o tienda: cada uno con su stock, su caja y su equipo.",
-      "steps": [{ "src": "lobby", "at": 0 }, { "src": "panel-s", "at": 2.3, "tap": [195, 338] }] },
-    { "id": "panel", "dur": 6.5, "k": "Tu panel", "t1": "Tu ganancia", "t2": "de un vistazo.", "sub": "Utilidad, meta, ventas y comisiones del mes, al día.",
-      "steps": [{ "src": "panel-l", "at": 0, "h": 6300, "scroll": [0.6, 5.6, 0, 0.55] }] },
-    { "id": "alta", "dur": 16, "k": "01 · Stock", "t1": "Ingresa un auto", "t2": "en 30 segundos.", "sub": "Fotos, marca, modelo, patente y precio. Sin planillas.",
-      "steps": [
-        { "src": "stock-s", "at": 0 },
-        { "src": "alta0", "at": 1.45, "tap": [300, 32] },
-        { "src": "alta1", "at": 2.9, "tap": [63, 191] },
-        { "src": "alta2", "at": 4.7, "tap": [195, 390] },
-        { "src": "alta3", "at": 6.05, "tap": [310, 463] },
-        { "src": "alta4", "at": 7.25, "tap": [195, 539] },
-        { "src": "alta5", "at": 8.55, "tap": [106, 624] },
-        { "src": "alta6", "at": 9.85, "tap": [106, 628] },
-        { "src": "alta7", "at": 11.45, "tap": [195, 796] },
-        { "src": "alta8", "at": 12.8 }
-      ],
-      "zoom": [[4.5, 8.9, 195, 470, 1.32]],
-      "calls": [["Sube hasta 8 fotos", 3.0], ["Marca, modelo y año con un toque", 4.9], ["Patente, kilometraje y precio", 8.7], ["¡Listo! Ya está en tu stock", 11.6]] },
-    { "id": "mercado", "dur": 9, "k": "02 · Mercado", "t1": "¿Tu precio está", "t2": "bien puesto?", "sub": "Compara con avisos de Chileautos, Yapo y MercadoLibre.",
-      "steps": [
-        { "src": "mercado0", "at": 0 },
-        { "src": "mercado1", "at": 1.85, "tap": [195, 663] },
-        { "src": "mercado2", "at": 3.25, "tap": [195, 663] },
-        { "src": "mercado3", "at": 4.55, "tap": [195, 663] },
-        { "src": "mercado4", "at": 5.8 }
-      ],
-      "calls": [["Anota 3 a 5 avisos parecidos", 1.0], ["Te dice si estás en línea con el mercado", 6.1]] },
-    { "id": "crm", "dur": 12, "k": "03 · Clientes", "t1": "Ningún cliente", "t2": "se te escapa.", "sub": "Consultas, contactos y recordatorios en un solo lugar.",
-      "steps": [
-        { "src": "crm0", "at": 0 },
-        { "src": "crm1", "at": 2.3, "tap": [195, 401] },
-        { "src": "crm2", "at": 5.6, "tap": [286, 178] },
-        { "src": "crm3", "at": 8.0 },
-        { "src": "crm4", "at": 10.2 }
-      ],
-      "zoom": [[3.0, 5.2, 286, 200, 1.45]],
-      "calls": [["Cada consulta con su etapa", 0.6], ["Llama o escribe por WhatsApp", 3.3], ["Recordatorios que te avisan", 8.2]] },
-    { "id": "pub", "dur": 15.5 },
-    { "id": "letreros", "dur": 8.5 },
-    { "id": "prop", "dur": 9, "k": "06 · Cotizaciones", "t1": "Cotiza y cierra", "t2": "con crédito.", "sub": "Precio, pie y cuotas con tu logo, lista para enviar.",
-      "steps": [
-        { "src": "prop0", "at": 0 },
-        { "src": "prop-l", "at": 1.6, "h": 7800, "scroll": [2.0, 8.0, 0, 0.5] }
-      ],
-      "calls": [["Simula el crédito al instante", 2.6], ["Se envía por WhatsApp en PDF", 6.0]] },
-    { "id": "venta", "dur": 6.5, "k": "07 · Ventas", "t1": "Registra la venta,", "t2": "la comisión sale sola.", "sub": "Medios de pago, auto en parte de pago y comprobantes.",
-      "steps": [{ "src": "venta0", "at": 0 }, { "src": "ventas-l", "at": 3.3, "h": 6300, "scroll": [3.6, 6.4, 0, 0.25] }],
-      "calls": [["Comisión del vendedor automática", 1.2]] },
-    { "id": "caja", "dur": 10, "k": "08 · Caja", "t1": "El cierre de mes,", "t2": "hecho solo.", "sub": "Lo que entró, lo que salió y lo que ganaste. En PDF para tu contador.",
-      "steps": [
-        { "src": "caja-l", "at": 0, "h": 6300, "scroll": [0.4, 2.8, 0, 0.2] },
-        { "src": "resultado", "at": 3.0 },
-        { "src": "cierre-l", "at": 5.6, "h": 7800, "scroll": [6.0, 9.8, 0, 0.55] }
-      ],
-      "calls": [["Utilidad real del mes", 3.3], ["Cierre en PDF con un toque", 6.4]] },
-    { "id": "equipo", "dur": 7, "k": "09 · Equipo", "t1": "Tus vendedores,", "t2": "bajo control.", "sub": "Metas, cierres y comisiones. Cada uno ve solo lo suyo.",
-      "steps": [{ "src": "equipo-l", "at": 0, "h": 6300, "scroll": [0.5, 3.0, 0, 0.18] }, { "src": "vendedor", "at": 3.4 }],
-      "calls": [["Comisión y meta por vendedor", 3.7]] },
-    { "id": "catalogo", "dur": 5.5, "k": "10 · Catálogo", "t1": "Todo tu stock", "t2": "en un enlace.", "sub": "Compártelo por WhatsApp. Lo vendido desaparece solo.",
-      "steps": [{ "src": "catalogo", "at": 0 }] },
-    { "id": "alertas", "dur": 5.5, "k": "11 · Alertas", "t1": "Te avisa antes", "t2": "de que se te pase.", "sub": "Permisos, revisiones, SOAP, autos con muchos días y clientes esperando.",
-      "steps": [{ "src": "alertas", "at": 0 }] },
-    { "id": "mundos2", "dur": 4.6, "k": "Y además", "t1": "También para", "t2": "corredoras y tiendas.", "sub": "El mismo orden para propiedades y comercios.",
-      "steps": [{ "src": "mundo-prop", "at": 0 }, { "src": "mundo-tienda", "at": 2.3 }] },
-    { "id": "cta", "dur": 6.5 }
-  ]
+ "fps": 60,
+ "ov": 10,
+ "scenes": [
+  {
+   "id": "hook",
+   "dur": 5.5
+  },
+  {
+   "id": "mundos",
+   "dur": 4.8,
+   "k": "Para tu negocio",
+   "t1": "Todo tu negocio,",
+   "t2": "en una sola app.",
+   "sub": "Autos, propiedades o tienda: cada uno con su stock, su caja y su equipo.",
+   "steps": [
+    {
+     "src": "cap2/lobby",
+     "at": 0
+    },
+    {
+     "src": "cap2/panel-s",
+     "at": 2.4,
+     "tap": [
+      195,
+      338
+     ]
+    }
+   ]
+  },
+  {
+   "id": "panel",
+   "dur": 6.5,
+   "k": "Tu panel",
+   "t1": "Tu ganancia",
+   "t2": "de un vistazo.",
+   "sub": "Utilidad, meta, ventas y comisiones del mes, al día.",
+   "steps": [
+    {
+     "src": "cap2/panel-l",
+     "at": 0,
+     "h": 6300,
+     "scroll": [
+      1.2,
+      6.0,
+      0,
+      0.62
+     ],
+     "pie": 100
+    }
+   ],
+   "calls": [
+    [
+     "Utilidad del mes y avance de la meta",
+     0.8
+    ],
+    [
+     "Lo que necesita tu atención hoy",
+     3.8
+    ]
+   ]
+  },
+  {
+   "id": "alta",
+   "dur": 19.5,
+   "k": "01 · Stock",
+   "t1": "Ingresa un auto",
+   "t2": "en 30 segundos.",
+   "sub": "Desde el celular, con fotos sacadas ahí mismo.",
+   "steps": [
+    {
+     "src": "cap2/stock-s",
+     "at": 0
+    },
+    {
+     "src": "cap2/alta0",
+     "at": 1.45,
+     "tap": [
+      300,
+      32
+     ]
+    },
+    {
+     "src": "cap2/alta1",
+     "at": 6.5
+    },
+    {
+     "src": "cap2/alta2",
+     "at": 7.7,
+     "tap": [
+      195,
+      390
+     ]
+    },
+    {
+     "src": "cap2/alta3",
+     "at": 8.9,
+     "tap": [
+      310,
+      463
+     ]
+    },
+    {
+     "src": "cap2/alta4",
+     "at": 10.0,
+     "tap": [
+      195,
+      539
+     ]
+    },
+    {
+     "src": "cap2/alta5a",
+     "at": 11.2,
+     "tap": [
+      106,
+      624
+     ]
+    },
+    {
+     "src": "cap2/alta5",
+     "at": 12.0,
+     "tap": [
+      300,
+      624
+     ]
+    },
+    {
+     "src": "cap2/alta6a",
+     "at": 13.2,
+     "tap": [
+      106,
+      628
+     ]
+    },
+    {
+     "src": "cap2/alta6",
+     "at": 14.1,
+     "tap": [
+      300,
+      628
+     ]
+    },
+    {
+     "src": "cap2/alta7",
+     "at": 15.5,
+     "tap": [
+      195,
+      796
+     ]
+    },
+    {
+     "src": "cap2/alta8",
+     "at": 16.8
+    }
+   ],
+   "camara": {
+    "tap": [
+     63,
+     191
+    ],
+    "from": 2.85,
+    "to": 6.4,
+    "shots": [
+     3.7,
+     4.5,
+     5.3
+    ]
+   },
+   "zoom": [
+    [
+     7.5,
+     10.7,
+     195,
+     470,
+     1.34
+    ],
+    [
+     11.0,
+     14.6,
+     200,
+     620,
+     1.34
+    ]
+   ],
+   "calls": [
+    [
+     "Toca el + para ingresar",
+     0.6
+    ],
+    [
+     "Saca las fotos ahí mismo",
+     2.9
+    ],
+    [
+     "Marca, modelo y año con un toque",
+     7.7
+    ],
+    [
+     "Patente, kilometraje y precio",
+     11.1
+    ],
+    [
+     "¡Listo! Ya está en tu stock",
+     15.7
+    ]
+   ]
+  },
+  {
+   "id": "mercado",
+   "dur": 9,
+   "k": "02 · Mercado",
+   "t1": "¿Tu precio está",
+   "t2": "bien puesto?",
+   "sub": "Compara con avisos de Chileautos, Yapo y MercadoLibre.",
+   "steps": [
+    {
+     "src": "cap2/mercado0",
+     "at": 0
+    },
+    {
+     "src": "cap2/mercado1",
+     "at": 1.85,
+     "tap": [
+      195,
+      663
+     ]
+    },
+    {
+     "src": "cap2/mercado2",
+     "at": 3.25,
+     "tap": [
+      195,
+      663
+     ]
+    },
+    {
+     "src": "cap2/mercado3",
+     "at": 4.55,
+     "tap": [
+      195,
+      663
+     ]
+    },
+    {
+     "src": "cap2/mercado4",
+     "at": 5.8
+    }
+   ],
+   "calls": [
+    [
+     "Anota 3 a 5 avisos parecidos",
+     0.8
+    ],
+    [
+     "Te dice si estás en línea con el mercado",
+     5.9
+    ]
+   ]
+  },
+  {
+   "id": "crm",
+   "dur": 12,
+   "k": "03 · Clientes",
+   "t1": "Ningún cliente",
+   "t2": "se te escapa.",
+   "sub": "Consultas, contactos y recordatorios en un solo lugar.",
+   "steps": [
+    {
+     "src": "cap2/crm0",
+     "at": 0
+    },
+    {
+     "src": "cap2/crm1",
+     "at": 2.3,
+     "tap": [
+      195,
+      401
+     ]
+    },
+    {
+     "src": "cap2/crm2",
+     "at": 5.6
+    },
+    {
+     "src": "cap2/crm3",
+     "at": 8.0
+    },
+    {
+     "src": "cap2/crm4",
+     "at": 10.2
+    }
+   ],
+   "zoom": [
+    [
+     3.0,
+     5.1,
+     240,
+     200,
+     1.4
+    ]
+   ],
+   "calls": [
+    [
+     "Cada consulta con su etapa",
+     0.5
+    ],
+    [
+     "Llama o escribe por WhatsApp",
+     3.0
+    ],
+    [
+     "Registra nuevas consultas",
+     5.7
+    ],
+    [
+     "Recordatorios que te avisan",
+     8.1
+    ],
+    [
+     "Todos tus contactos",
+     10.3
+    ]
+   ]
+  },
+  {
+   "id": "pub",
+   "dur": 15.5
+  },
+  {
+   "id": "letreros",
+   "dur": 13
+  },
+  {
+   "id": "catalogo",
+   "dur": 15.5
+  },
+  {
+   "id": "prop",
+   "dur": 9,
+   "k": "07 · Cotizaciones",
+   "t1": "Cotiza y cierra",
+   "t2": "con crédito.",
+   "sub": "Precio, pie y cuotas con tu logo, lista para enviar.",
+   "steps": [
+    {
+     "src": "cap2/prop0",
+     "at": 0
+    },
+    {
+     "src": "cap2/prop-l",
+     "at": 1.6,
+     "h": 7800,
+     "scroll": [
+      2.0,
+      8.4,
+      0,
+      0.64
+     ],
+     "pie": 92
+    }
+   ],
+   "calls": [
+    [
+     "Simula el crédito al instante",
+     1.8
+    ],
+    [
+     "Se envía por WhatsApp en PDF",
+     5.6
+    ]
+   ]
+  },
+  {
+   "id": "venta",
+   "dur": 7,
+   "k": "08 · Ventas",
+   "t1": "Registra la venta,",
+   "t2": "la comisión sale sola.",
+   "sub": "Medios de pago, auto en parte de pago y comprobantes.",
+   "steps": [
+    {
+     "src": "cap2/venta0",
+     "at": 0
+    },
+    {
+     "src": "cap2/ventas-l",
+     "at": 3.4,
+     "h": 6300,
+     "scroll": [
+      3.8,
+      6.8,
+      0,
+      0.08
+     ],
+     "pie": 100
+    }
+   ],
+   "calls": [
+    [
+     "Comisión del vendedor automática",
+     0.8
+    ],
+    [
+     "Todas las ventas del mes",
+     3.6
+    ]
+   ]
+  },
+  {
+   "id": "caja",
+   "dur": 10.5,
+   "k": "09 · Caja",
+   "t1": "El cierre de mes,",
+   "t2": "hecho solo.",
+   "sub": "Lo que entró, lo que salió y lo que ganaste.",
+   "steps": [
+    {
+     "src": "cap2/caja-l",
+     "at": 0,
+     "h": 6300,
+     "scroll": [
+      0.4,
+      2.8,
+      0,
+      0.25
+     ],
+     "pie": 100
+    },
+    {
+     "src": "cap2/resultado",
+     "at": 3.0
+    },
+    {
+     "src": "cap2/cierre-l",
+     "at": 5.8,
+     "h": 7800,
+     "scroll": [
+      6.2,
+      10.2,
+      0,
+      0.24
+     ],
+     "pie": 92
+    }
+   ],
+   "calls": [
+    [
+     "Caja por medio de pago",
+     0.5
+    ],
+    [
+     "Utilidad real del mes",
+     3.1
+    ],
+    [
+     "Cierre en PDF para tu contador",
+     5.9
+    ]
+   ]
+  },
+  {
+   "id": "equipo",
+   "dur": 7,
+   "k": "10 · Equipo",
+   "t1": "Tus vendedores,",
+   "t2": "bajo control.",
+   "sub": "Metas, cierres y comisiones. Cada uno ve solo lo suyo.",
+   "steps": [
+    {
+     "src": "cap2/equipo-l",
+     "at": 0,
+     "h": 6300,
+     "scroll": [
+      0.5,
+      3.0,
+      0,
+      0.0
+     ],
+     "pie": 100
+    },
+    {
+     "src": "cap2/vendedor",
+     "at": 3.4
+    }
+   ],
+   "calls": [
+    [
+     "Comisiones por pagar del mes",
+     0.5
+    ],
+    [
+     "Meta y cierres de cada vendedor",
+     3.5
+    ]
+   ]
+  },
+  {
+   "id": "alertas",
+   "dur": 5.5,
+   "k": "11 · Alertas",
+   "t1": "Te avisa antes",
+   "t2": "de que se te pase.",
+   "sub": "Permisos, revisiones, SOAP, autos con muchos días y clientes esperando.",
+   "steps": [
+    {
+     "src": "cap2/alertas",
+     "at": 0
+    }
+   ],
+   "calls": [
+    [
+     "Papeles y clientes, en un solo lugar",
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "mundos2",
+   "dur": 4.8,
+   "k": "Y además",
+   "t1": "También para",
+   "t2": "corredoras y tiendas.",
+   "sub": "El mismo orden para propiedades y comercios.",
+   "steps": [
+    {
+     "src": "cap2/mundo-prop",
+     "at": 0
+    },
+    {
+     "src": "cap2/mundo-tienda",
+     "at": 2.4
+    }
+   ]
+  },
+  {
+   "id": "cta",
+   "dur": 6.5
+  }
+ ]
 }

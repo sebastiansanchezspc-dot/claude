@@ -11,3 +11,8 @@
 - `capturas/cap2.cjs`: capturas de la app demo con fecha fija y fotos de Pexels.
 - `capturas/gen_audio.py`: música original y efectos sintetizados (numpy + scipy) → `public/musica.wav`.
 - Render: `npx remotion render src/index.jsx gestix2 salida.mp4 --codec=h264 --crf=17`
+
+## Versión 3 (gestix3)
+- `src/Video3.jsx`: teléfono completo a la vista, cámara que lleva el toque al centro, un aviso por escena sin parpadeo, escena de cámara al ingresar el auto y catálogo por vendedor.
+- `capturas/cap3.cjs`: páginas públicas (catálogo por vendedor o empresa y página del QR) con un backend simulado.
+- `capturas/qa_flicker.py`: revisión automática de parpadeos y saltos antes de entregar.

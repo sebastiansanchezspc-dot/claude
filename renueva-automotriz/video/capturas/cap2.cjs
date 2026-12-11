@@ -5,7 +5,7 @@ const OUT = 'cap2'; fs.mkdirSync(OUT, { recursive: true });
 const du = f => 'data:image/jpeg;base64,' + fs.readFileSync(f).toString('base64');
 const F = {}; for (let n = 1; n <= 12; n++) F['a' + n] = [0, 1, 2].map(v => du(`photos/a${n}-${v}.jpg`));
 F.a7 = F.a10; // el Montero queda para el auto que se ingresa en vivo
-const REN = "const R={a2:['Toyota Hilux 2021','Toyota','Hilux','Gris'],a3:['Ford Focus 2018','Ford','Focus','Gris'],a4:['Toyota RAV4 2020','Toyota','RAV4','Plata'],a6:['Land Rover Evoque 2019','Land Rover','Evoque','Blanco'],a7:['Audi A4 2022','Audi','A4','Azul'],a9:['Jeep Wrangler 2018','Jeep','Wrangler','Rojo'],a5:['Audi A3 2019','Audi','A3','Gris'],a8:['BMW Serie 3 2020','BMW','Serie 3','Azul']};STOCK.forEach(i=>{const r=R[i.id];if(r){i.nombre=r[0];i.specs.marca=r[1];i.specs.modelo=r[2];i.specs.color=r[3]}});";
+const REN = "const R={a2:['Toyota Hilux 2021','Toyota','Hilux','Gris'],a3:['Ford Focus 2018','Ford','Focus','Gris'],a4:['Toyota RAV4 2020','Toyota','RAV4','Plata'],a6:['Land Rover Evoque 2019','Land Rover','Evoque','Blanco'],a7:['Audi A4 2022','Audi','A4','Azul'],a9:['Jeep Wrangler 2018','Jeep','Wrangler','Rojo'],a5:['Audi A3 2018','Audi','A3','Gris'],a8:['BMW Serie 3 2020','BMW','Serie 3','Azul']};STOCK.forEach(i=>{const r=R[i.id];if(r){i.nombre=r[0];i.specs.marca=r[1];i.specs.modelo=r[2];i.specs.color=r[3]}});";
 (async () => {
   const b = await chromium.launch();
   const mk = async (h = 844) => {
@@ -43,8 +43,8 @@ const REN = "const R={a2:['Toyota Hilux 2021','Toyota','Hilux','Gris'],a3:['Ford
     await chip('marca', 'Mitsubishi'); await shot(p, 'alta2', 500);
     await chip('modelo', 'Montero Sport'); await shot(p, 'alta3', 500);
     await chip('anio', '2021'); await shot(p, 'alta4', 500);
-    await p.fill('#ni-s', 'LKTR82'); await p.fill('#sb input.ni-f[data-k=km]', '54000'); await shot(p, 'alta5', 400);
-    await p.type('#ni-p', '21990000'); const c = await p.$('#ni-c'); if (c) await p.type('#ni-c', '18500000'); await scrollTo(p, '#sb .sbody', 400); await shot(p, 'alta6', 500);
+    await p.click('#ni-s'); await p.type('#ni-s', 'LKTR', { delay: 30 }); await shot(p, 'alta5a', 400); await p.type('#ni-s', '82'); await p.click('#sb input.ni-f[data-k=km]'); await p.type('#sb input.ni-f[data-k=km]', '54000'); await shot(p, 'alta5', 400);
+    await scrollTo(p, '#sb .sbody', 400); await p.click('#ni-p'); await p.type('#ni-p', '21990000'); await scrollTo(p, '#sb .sbody', 400); await shot(p, 'alta6a', 500); const c = await p.$('#ni-c'); if (c) { await p.click('#ni-c'); await p.type('#ni-c', '18500000'); } await scrollTo(p, '#sb .sbody', 400); await shot(p, 'alta6', 500);
     await p.click('#sb [data-act=saveItem]'); await shot(p, 'alta7', 700); await shot(p, 'alta8', 1400);
     await p.context().close();
   });
@@ -53,7 +53,7 @@ const REN = "const R={a2:['Toyota Hilux 2021','Toyota','Hilux','Gris'],a3:['Ford
   await paso('ficha', async () => {
     p = await mk(); await entrar(p); await p.ev("openItem('a2')"); await shot(p, 'ficha0', 1000);
     const q = await mk(2400); await entrar(q); await q.ev("openItem('a2')"); await shot(q, 'ficha-l', 1200); await q.context().close();
-    await p.ev("openMercado('a2')"); await shot(p, 'mercado0', 1000);
+    await p.ev("toast = () => {}"); await p.ev("openMercado('a2')"); await shot(p, 'mercado0', 1000);
     const avisos = [['26900000', '2021', '58000'], ['28500000', '2021', '49000'], ['27400000', '2020', '66000']];
     for (let i = 0; i < avisos.length; i++) { const [pr, an, km] = avisos[i]; await p.fill('#mk-p', ''); await p.type('#mk-p', pr); await p.fill('#mk-a', an); await p.fill('#mk-k', km); await p.click('[data-act=mkAdd]'); await shot(p, 'mercado' + (i + 1), 600); }
     await p.evaluate(() => { const s = [...document.querySelectorAll('.pbody')].pop(); if (s) s.scrollTop = s.scrollHeight; }); await shot(p, 'mercado4', 600);
@@ -99,6 +99,13 @@ const REN = "const R={a2:['Toyota Hilux 2021','Toyota','Hilux','Gris'],a3:['Ford
     await p.context().close();
     const pr = await mk(); await pr.ev("enterWorld('prop',200,400)"); await shot(pr, 'mundo-prop', 1600); await pr.context().close();
     const ti = await mk(); await ti.ev("enterWorld('tienda',200,400)"); await shot(ti, 'mundo-tienda', 1600); await ti.context().close();
+  });
+  await paso('catapp', async () => {
+    p = await mk(); await entrar(p); await p.ev("PREFS.cat = PREFS.cat || {}; PREFS.cat.auto = { on: true, slug: 'losandes', quien: 'emp' }"); await p.ev('openCatLinea()'); await shot(p, 'catapp-adm', 1200);
+    await p.evaluate(() => { const s = [...document.querySelectorAll('.pbody')].pop(); if (s) s.scrollTop = s.scrollHeight; }); await shot(p, 'catapp-adm2', 700);
+    await p.context().close();
+    const v = await mk(); await entrar(v); await v.ev("PREFS.cat = PREFS.cat || {}; PREFS.cat.auto = { on: true, slug: 'losandes' }; ME.rol = 'vendedor'; ME.nombre = 'Marcela Fuentes'; ME.email = 'marcela@renueva.cl'; renderAll(); go('stock', true)"); await shot(v, 'vend-stock', 1200);
+    await v.ev('openCatLinea()'); await shot(v, 'catapp-vend', 1200); await v.context().close();
   });
   await b.close(); console.log('LISTO');
 })();
